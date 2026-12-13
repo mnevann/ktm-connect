@@ -1,0 +1,145 @@
+import 'package:flutter/material.dart';
+
+import '../services/app_state.dart';
+import '../services/cell_pdf_export.dart';
+import '../theme/app_colors.dart';
+import '../utils/lyrics.dart';
+
+/// Lirik semua lagu sel, tanpa chord, untuk dipegang anggota saat bernyanyi.
+class CellLyricsScreen extends StatelessWidget {
+  const CellLyricsScreen({super.key, required this.state});
+
+  final AppState state;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: state,
+      builder: (context, _) {
+        final songs = state.cellSongs;
+        final size = state.lyricFontSize;
+        return Scaffold(
+          backgroundColor: AppColors.white,
+          appBar: AppBar(
+            backgroundColor: AppColors.brown,
+            foregroundColor: AppColors.white,
+            title: const Text(
+              'Lirik Lagu Sel',
+              style: TextStyle(
+                fontFamily: AppFonts.serif,
+                fontWeight: FontWeight.w600,
+                fontSize: 20,
+              ),
+            ),
+            actions: [
+              IconButton(
+                tooltip: 'Perkecil huruf',
+                icon: const Icon(Icons.text_decrease_rounded),
+                onPressed: () => state.setLyricFontSize(size - 1),
+              ),
+              IconButton(
+                tooltip: 'Perbesar huruf',
+                icon: const Icon(Icons.text_increase_rounded),
+                onPressed: () => state.setLyricFontSize(size + 1),
+              ),
+              IconButton(
+                tooltip: 'Download PDF',
+                icon: const Icon(Icons.picture_as_pdf_outlined),
+                onPressed: () => downloadCellPdf(state),
+              ),
+            ],
+          ),
+          body: SafeArea(
+            top: false,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 680),
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(24, 24, 24, 48),
+                  children: [
+                    Text(
+                      state.cell.title,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: size + 1,
+                        color: AppColors.brown,
+                        decoration: TextDecoration.underline,
+                        decorationColor: AppColors.brown,
+                      ),
+                    ),
+                    for (var i = 0; i < songs.length; i++)
+                      _SongLyrics(
+                        number: i + 1,
+                        title: songs[i].$1.displayTitle,
+                        lines: lyricLines(songs[i].$2.chordPro),
+                        fontSize: size,
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _SongLyrics extends StatelessWidget {
+  const _SongLyrics({
+    required this.number,
+    required this.title,
+    required this.lines,
+    required this.fontSize,
+  });
+
+  final int number;
+  final String title;
+  final List<String> lines;
+  final double fontSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final lyric = TextStyle(
+      fontSize: fontSize,
+      height: 1.55,
+      color: AppColors.brownDeep,
+      letterSpacing: 0,
+    );
+    return Padding(
+      padding: EdgeInsets.only(top: fontSize * 1.8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            '$number. $title',
+            style: TextStyle(
+              fontWeight: FontWeight.w700,
+              fontSize: fontSize + 1,
+              height: 1.4,
+              color: AppColors.brown,
+              decoration: TextDecoration.underline,
+              decorationColor: AppColors.gold,
+              decorationThickness: 2,
+            ),
+          ),
+          SizedBox(height: fontSize * 0.4),
+          for (final line in lines)
+            if (line.isEmpty)
+              SizedBox(height: fontSize * 0.9)
+            else if (line.endsWith(':') && line.length < 12)
+              Text(
+                line,
+                style: lyric.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.goldInk,
+                ),
+              )
+            else
+              Text(line, style: lyric),
+        ],
+      ),
+    );
+  }
+}

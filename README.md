@@ -1,0 +1,46 @@
+# KTM Connect (prototipe)
+
+Aplikasi Flutter untuk Komunitas Tritunggal Mahakudus. Prototipe ini offline, tanpa backend dan tanpa login.
+
+## Fitur
+- Splash screen coklat dengan logo KTM dan tulisan "Komunitas Tritunggal Mahakudus"
+- Katalog 548 lagu dari Buku Camping Jilid I + II, dengan pencarian judul/lirik dan filter kategori
+- Halaman lagu: chord tepat di atas suku kata, transpose naik/turun, ukuran tulisan, sembunyikan chord, pilihan versi kalau lagu ada di dua jilid
+- Favorit disimpan lokal di perangkat
+
+## Menjalankan
+```powershell
+flutter pub get
+flutter run                      # Android emulator / HP
+.\serve_web.ps1                  # versi web untuk dibuka di iPhone lewat WiFi (port 8080)
+```
+
+## Struktur folder
+```
+lib/
+  main.dart                 titik masuk aplikasi
+  theme/                    warna KTM (60% putih, 30% coklat, 10% emas) dan tema
+  models/song.dart          model data lagu
+  data/song_repository.dart baca katalog JSON + pencarian
+  services/app_state.dart   state sederhana (ChangeNotifier): favorit, ukuran font
+  utils/chord_utils.dart    deteksi baris chord dan transpose
+  screens/                  splash, katalog/favorit, halaman lagu
+  widgets/                  logo KTM, tampilan lirik + chord (chord_sheet.dart)
+assets/
+  data/katalog-lagu-camping.json   katalog + field `chordpro` (chord inline)
+  images/logo_ktm.png              logo KTM (lingkaran transparan)
+  fonts/                           Playfair Display (judul), Plus Jakarta Sans (teks)
+tools/
+  align_chords.py           sejajarkan ulang chord dari PDF Buku Camping
+  make_logo.py              bersihkan logo + buat ikon Android/web
+```
+
+## Posisi chord
+Teks di katalog hasil ekstrak PDF kehilangan spasi, jadi posisi chord bergeser.
+`tools/align_chords.py` membaca koordinat x tiap chord dan huruf di PDF asli, lalu menulis
+field `chordpro` seperti `[G]Ada satu so[Am]batku`. Jalankan ulang kalau katalog berubah:
+
+```powershell
+python tools/align_chords.py assets/data/katalog-lagu-camping.json assets/data/katalog-lagu-camping.json "Buku Camping 1.pdf" "Buku Camping 2.pdf"
+```
+(butuh `pip install pymupdf`)

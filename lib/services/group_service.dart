@@ -86,10 +86,21 @@ class GroupService extends ChangeNotifier {
     notifyListeners();
     try {
       await _ensureSession();
-      final gid = await _db.rpc(
+      Future<dynamic> call() => _db.rpc(
         'join_group',
         params: {'code': code.trim(), 'name': name.trim()},
       );
+      dynamic gid;
+      try {
+        gid = await call();
+      } catch (_) {
+        // Sesi lama tidak berlaku lagi: buat sesi baru lalu coba sekali lagi.
+        try {
+          await _db.auth.signOut();
+        } catch (_) {}
+        await _db.auth.signInAnonymously();
+        gid = await call();
+      }
       if (gid == null) {
         return 'Kode undangan tidak ditemukan. Cek lagi ke admin sel.';
       }

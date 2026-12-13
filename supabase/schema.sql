@@ -13,7 +13,7 @@ create table if not exists public.groups (
 
 create table if not exists public.members (
   group_id uuid not null references public.groups(id) on delete cascade,
-  user_id uuid not null default auth.uid(),
+  user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,
   display_name text not null check (char_length(display_name) between 1 and 60),
   roles text[] not null default '{}',
   joined_at timestamptz not null default now(),
@@ -27,6 +27,13 @@ create table if not exists public.setlists (
   updated_by text,
   updated_at timestamptz not null default now()
 );
+
+-- Proyek baru tidak otomatis membuka tabel ke API, jadi izin diberikan di sini.
+-- Isi tabel tetap dibatasi oleh Row Level Security di bawah.
+grant usage on schema public to authenticated;
+grant select on public.groups to authenticated;
+grant select, update, delete on public.members to authenticated;
+grant select, insert, update on public.setlists to authenticated;
 
 alter table public.groups enable row level security;
 alter table public.members enable row level security;
@@ -110,3 +117,10 @@ begin
   exception when duplicate_object then null;
   end;
 end $$;
+
+-- Grup pertama: Sel Theresia Lisieux (kode undangan dibuat acak).
+insert into public.groups (name, invite_code)
+select 'Sel Theresia Lisieux', 'THERESIA-' || upper(substr(encode(gen_random_bytes(4), 'hex'), 1, 6))
+where not exists (select 1 from public.groups where name = 'Sel Theresia Lisieux');
+
+select name, invite_code from public.groups;

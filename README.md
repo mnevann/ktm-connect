@@ -1,6 +1,6 @@
 # KTM Connect (prototipe)
 
-Aplikasi Flutter untuk Komunitas Tritunggal Mahakudus. Prototipe ini offline, tanpa backend dan tanpa login.
+Aplikasi Flutter untuk Komunitas Tritunggal Mahakudus. Katalog lagu dan doa bisa dipakai offline. Fitur grup sel memakai server Supabase (login anonim dengan kode undangan, tanpa email/password).
 
 ## Fitur
 - Splash screen coklat dengan logo KTM dan tulisan "Komunitas Tritunggal Mahakudus"
@@ -8,6 +8,11 @@ Aplikasi Flutter untuk Komunitas Tritunggal Mahakudus. Prototipe ini offline, ta
 - Halaman lagu: chord tepat di atas suku kata, transpose naik/turun, ukuran tulisan, sembunyikan chord, pilihan versi kalau lagu ada di dua jilid
 - Favorit disimpan lokal di perangkat
 - Lagu Sel: pilih dan urutkan lagu untuk kegiatan sel, buka liriknya tanpa chord, atau download PDF dengan format yang sama dengan contoh "LAGU TL" (Letter, 2 kolom, Arial 9pt; dipakai font Arimo yang ukurannya identik dengan Arial)
+
+- Grup Sel (contoh pertama: Sel Theresia Lisieux): gabung dengan kode undangan, role Worship Leader / Pemusik / Doa Syafaat bisa diganti siapa saja di tab Anggota. WL memilih lagu, semua anggota langsung melihat daftar lirik dan PDF-nya. Pemusik punya halaman "Chord Pemusik" berisi semua lagu dengan chord, transpose per lagu
+- Doa Sel: Doa Syafaat, Doa Penyerahan, Rosario (Gembira, Sedih, Mulia, Terang), Novena 24 Kemuliaan St. Theresia. Teks dibuat oleh `tools/make_doa.py` ke `assets/data/doa.json`, sumber tiap doa dicatat di aplikasi
+
+Server grup: project Supabase `ktm-connect` (Singapura). Skema database, aturan akses, dan data awal ada di `supabase/schema.sql`. Alamat server dan kunci publik ada di `lib/config/server_config.dart`.
 
 Versi web online: https://mnevann.github.io/ktm-connect/
 

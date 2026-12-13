@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/song_repository.dart';
+import '../models/cell_controller.dart';
 import '../models/cell_list.dart';
 import '../models/song.dart';
 import '../services/app_state.dart';
@@ -12,9 +13,38 @@ import 'song_screen.dart';
 
 /// Tab "Sel": menyusun daftar lagu untuk kegiatan sel.
 class CellTab extends StatefulWidget {
-  const CellTab({super.key, required this.state});
+  const CellTab({
+    super.key,
+    required this.state,
+    this.controller,
+    this.heading = 'Lagu Sel',
+    this.subtitle,
+    this.trailing,
+    this.banner,
+    this.extraAction,
+    this.body,
+  });
 
   final AppState state;
+
+  /// Sumber daftar lagu. Kosong = daftar pribadi di HP ini.
+  final CellListController? controller;
+
+  /// Judul besar di header dan teks kecil di bawahnya.
+  final String heading;
+  final String? subtitle;
+
+  /// Tombol tambahan di pojok header (mis. menu grup).
+  final Widget? trailing;
+
+  /// Kartu di bawah header (mis. ajakan gabung grup).
+  final Widget? banner;
+
+  /// Tombol tambahan di bawah "Lihat lirik" (mis. halaman Pemusik).
+  final Widget? extraAction;
+
+  /// Kalau diisi, menggantikan daftar lagu (mis. tab Doa / Anggota di grup).
+  final Widget? body;
 
   @override
   State<CellTab> createState() => _CellTabState();
@@ -24,9 +54,17 @@ class _CellTabState extends State<CellTab> {
   bool _exporting = false;
 
   AppState get state => widget.state;
+  late CellListController _local = LocalCellController(widget.state);
+  CellListController get c => widget.controller ?? _local;
+
+  @override
+  void didUpdateWidget(CellTab old) {
+    super.didUpdateWidget(old);
+    if (old.state != widget.state) _local = LocalCellController(widget.state);
+  }
 
   Future<void> _editTitle() async {
-    final controller = TextEditingController(text: state.cell.title);
+    final controller = TextEditingController(text: c.title);
     final result = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
@@ -64,7 +102,7 @@ class _CellTabState extends State<CellTab> {
       ),
     );
     if (result != null && result.trim().isNotEmpty) {
-      await state.setCellTitle(result.trim());
+      await c.setTitle(result.trim());
     }
   }
 
@@ -77,7 +115,7 @@ class _CellTabState extends State<CellTab> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
-      builder: (_) => _SongPicker(state: state),
+      builder: (_) => _SongPicker(state: state, controller: c),
     );
   }
 
@@ -100,18 +138,17 @@ class _CellTabState extends State<CellTab> {
         ],
       ),
     );
-    if (ok == true) await state.clearCell();
+    if (ok == true) await c.clear();
   }
 
   Future<void> _downloadPdf() async {
     setState(() => _exporting = true);
     try {
-      await downloadCellPdf(context, state);
+      await downloadCellPdf(context, c);
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('PDF gagal dibuat: $e')),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('PDF gagal dibuat: $e')));
       }
     } finally {
       if (mounted) setState(() => _exporting = false);
@@ -121,23 +158,54 @@ class _CellTabState extends State<CellTab> {
   void _openLyrics() {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => CellLyricsScreen(state: state),
+        builder: (_) => CellLyricsScreen(state: state, controller: c),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final songs = state.cellSongs;
+    return ListenableBuilder(
+      listenable: c,
+      builder: (context, _) => _build(context),
+    );
+  }
+
+  Widget _build(BuildContext context) {
+    final songs = c.songs;
     final hasSongs = songs.isNotEmpty;
+    final canEdit = c.canEdit;
+    if (widget.body != null) {
+      return Column(
+        children: [
+          _CellHeader(
+            heading: widget.heading,
+            subtitle: widget.subtitle,
+            trailing: widget.trailing,
+            canEdit: false,
+            title: null,
+            count: songs.length,
+            onEditTitle: _editTitle,
+            onClear: null,
+          ),
+          ?widget.banner,
+          Expanded(child: widget.body!),
+        ],
+      );
+    }
     return Column(
       children: [
         _CellHeader(
-          title: state.cell.title,
+          heading: widget.heading,
+          subtitle: widget.subtitle,
+          trailing: widget.trailing,
+          canEdit: canEdit,
+          title: c.title,
           count: songs.length,
           onEditTitle: _editTitle,
-          onClear: hasSongs ? _confirmClear : null,
+          onClear: hasSongs && canEdit ? _confirmClear : null,
         ),
+        ?widget.banner,
         if (hasSongs)
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
@@ -186,13 +254,36 @@ class _CellTabState extends State<CellTab> {
               ],
             ),
           ),
+        if (hasSongs && widget.extraAction != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+            child: widget.extraAction,
+          ),
         Expanded(
-          child: hasSongs
+          child: hasSongs && !canEdit
+              ? ListView.builder(
+                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
+                  itemCount: songs.length,
+                  itemBuilder: (context, i) {
+                    final (song, version) = songs[i];
+                    return _CellSongTile(
+                      index: i,
+                      song: song,
+                      version: version,
+                      onOpen: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => SongScreen(song: song, state: state),
+                        ),
+                      ),
+                    );
+                  },
+                )
+              : hasSongs
               ? ReorderableListView.builder(
                   padding: const EdgeInsets.fromLTRB(16, 10, 16, 96),
                   buildDefaultDragHandles: false,
                   itemCount: songs.length,
-                  onReorderItem: state.moveCellItem,
+                  onReorderItem: c.move,
                   proxyDecorator: (child, _, _) =>
                       Material(color: Colors.transparent, child: child),
                   itemBuilder: (context, i) {
@@ -207,35 +298,36 @@ class _CellTabState extends State<CellTab> {
                           builder: (_) => SongScreen(song: song, state: state),
                         ),
                       ),
-                      onRemove: () => state.removeFromCell(song.id),
+                      onRemove: () => c.remove(song.id),
                     );
                   },
                 )
-              : const _CellEmpty(),
+              : _CellEmpty(canEdit: canEdit),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-          child: SizedBox(
-            width: double.infinity,
-            child: FilledButton.icon(
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.gold,
-                foregroundColor: AppColors.brownDeep,
-                minimumSize: const Size.fromHeight(50),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16),
+        if (canEdit)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            child: SizedBox(
+              width: double.infinity,
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: AppColors.gold,
+                  foregroundColor: AppColors.brownDeep,
+                  minimumSize: const Size.fromHeight(50),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  textStyle: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 15,
+                  ),
                 ),
-                textStyle: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 15,
-                ),
+                onPressed: _addSongs,
+                icon: const Icon(Icons.add_rounded),
+                label: const Text('Pilih lagu'),
               ),
-              onPressed: _addSongs,
-              icon: const Icon(Icons.add_rounded),
-              label: const Text('Pilih lagu'),
             ),
           ),
-        ),
       ],
     );
   }
@@ -243,13 +335,23 @@ class _CellTabState extends State<CellTab> {
 
 class _CellHeader extends StatelessWidget {
   const _CellHeader({
+    required this.heading,
+    required this.subtitle,
+    required this.trailing,
+    required this.canEdit,
     required this.title,
     required this.count,
     required this.onEditTitle,
     required this.onClear,
   });
 
-  final String title;
+  final String heading;
+  final String? subtitle;
+  final Widget? trailing;
+  final bool canEdit;
+
+  /// Kosong = kartu judul daftar tidak ditampilkan.
+  final String? title;
   final int count;
   final VoidCallback onEditTitle;
   final VoidCallback? onClear;
@@ -269,10 +371,12 @@ class _CellHeader extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Lagu Sel',
-                  style: TextStyle(
+                  heading,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
                     fontFamily: AppFonts.serif,
                     fontWeight: FontWeight.w600,
                     fontSize: 30,
@@ -288,66 +392,73 @@ class _CellHeader extends StatelessWidget {
                   icon: const Icon(Icons.delete_sweep_outlined),
                   onPressed: onClear,
                 ),
-              const KtmLogo(size: 44),
+              trailing ?? const KtmLogo(size: 44),
             ],
           ),
           const SizedBox(height: 4),
           Text(
-            count == 0
-                ? 'Susun lagu untuk kegiatan sel'
-                : '$count lagu · seret untuk mengubah urutan',
+            subtitle ??
+                (count == 0
+                    ? 'Susun lagu untuk kegiatan sel'
+                    : '$count lagu · seret untuk mengubah urutan'),
             style: TextStyle(
               fontSize: 13,
               color: AppColors.white.withValues(alpha: 0.72),
             ),
           ),
-          const SizedBox(height: 16),
-          Material(
-            color: AppColors.white.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(16),
-            child: InkWell(
+          if (title != null) ...[
+            const SizedBox(height: 16),
+            Material(
+              color: AppColors.white.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(16),
-              onTap: onEditTitle,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 12,
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'JUDUL',
-                            style: TextStyle(
-                              fontSize: 10.5,
-                              letterSpacing: 1.2,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.white.withValues(alpha: 0.6),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(16),
+                onTap: canEdit ? onEditTitle : null,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 12,
+                  ),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'JUDUL',
+                              style: TextStyle(
+                                fontSize: 10.5,
+                                letterSpacing: 1.2,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.white.withValues(alpha: 0.6),
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            title,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                              color: AppColors.white,
+                            const SizedBox(height: 2),
+                            Text(
+                              title!,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.white,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
-                    const Icon(Icons.edit_outlined, color: AppColors.goldLight),
-                  ],
+                      if (canEdit)
+                        const Icon(
+                          Icons.edit_outlined,
+                          color: AppColors.goldLight,
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
+          ],
         ],
       ),
     );
@@ -361,14 +472,16 @@ class _CellSongTile extends StatelessWidget {
     required this.song,
     required this.version,
     required this.onOpen,
-    required this.onRemove,
+    this.onRemove,
   });
 
   final int index;
   final Song song;
   final SongVersion version;
   final VoidCallback onOpen;
-  final VoidCallback onRemove;
+
+  /// Kosong = hanya bisa dilihat (bukan WL).
+  final VoidCallback? onRemove;
 
   @override
   Widget build(BuildContext context) {
@@ -385,19 +498,20 @@ class _CellSongTile extends StatelessWidget {
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.line),
             ),
-            padding: const EdgeInsets.fromLTRB(4, 8, 4, 8),
+            padding: EdgeInsets.fromLTRB(onRemove == null ? 14 : 4, 8, 4, 8),
             child: Row(
               children: [
-                ReorderableDragStartListener(
-                  index: index,
-                  child: const Padding(
-                    padding: EdgeInsets.all(8),
-                    child: Icon(
-                      Icons.drag_indicator_rounded,
-                      color: AppColors.textMuted,
+                if (onRemove != null)
+                  ReorderableDragStartListener(
+                    index: index,
+                    child: const Padding(
+                      padding: EdgeInsets.all(8),
+                      child: Icon(
+                        Icons.drag_indicator_rounded,
+                        color: AppColors.textMuted,
+                      ),
                     ),
                   ),
-                ),
                 Container(
                   width: 34,
                   height: 34,
@@ -447,12 +561,21 @@ class _CellSongTile extends StatelessWidget {
                     ],
                   ),
                 ),
-                IconButton(
-                  tooltip: 'Hapus dari daftar',
-                  icon: const Icon(Icons.close_rounded),
-                  color: AppColors.textMuted,
-                  onPressed: onRemove,
-                ),
+                if (onRemove != null)
+                  IconButton(
+                    tooltip: 'Hapus dari daftar',
+                    icon: const Icon(Icons.close_rounded),
+                    color: AppColors.textMuted,
+                    onPressed: onRemove,
+                  )
+                else
+                  const Padding(
+                    padding: EdgeInsets.all(8),
+                    child: Icon(
+                      Icons.chevron_right_rounded,
+                      color: AppColors.textMuted,
+                    ),
+                  ),
               ],
             ),
           ),
@@ -463,7 +586,9 @@ class _CellSongTile extends StatelessWidget {
 }
 
 class _CellEmpty extends StatelessWidget {
-  const _CellEmpty();
+  const _CellEmpty({required this.canEdit});
+
+  final bool canEdit;
 
   @override
   Widget build(BuildContext context) {
@@ -497,9 +622,11 @@ class _CellEmpty extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 6),
-            const Text(
-              'Pilih lagu untuk kegiatan sel. Daftarnya bisa dibuka sebagai '
-              'lirik tanpa chord atau diunduh sebagai PDF.',
+            Text(
+              canEdit
+                  ? 'Pilih lagu untuk kegiatan sel. Daftarnya bisa dibuka sebagai '
+                        'lirik tanpa chord atau diunduh sebagai PDF.'
+                  : 'Lagu yang dipilih WL akan muncul di sini secara otomatis.',
               textAlign: TextAlign.center,
               style: TextStyle(color: AppColors.textMuted, height: 1.4),
             ),
@@ -512,9 +639,10 @@ class _CellEmpty extends StatelessWidget {
 
 /// Lembar bawah untuk mencari dan mencentang lagu.
 class _SongPicker extends StatefulWidget {
-  const _SongPicker({required this.state});
+  const _SongPicker({required this.state, required this.controller});
 
   final AppState state;
+  final CellListController controller;
 
   @override
   State<_SongPicker> createState() => _SongPickerState();
@@ -533,7 +661,7 @@ class _SongPickerState extends State<_SongPicker> {
       child: SizedBox(
         height: height - inset * 0.5,
         child: ListenableBuilder(
-          listenable: state,
+          listenable: widget.controller,
           builder: (context, _) {
             final results = SongRepository.search(state.songs, _query);
             return Column(
@@ -554,7 +682,7 @@ class _SongPickerState extends State<_SongPicker> {
                         ),
                       ),
                       Text(
-                        '${state.cell.items.length} dipilih',
+                        '${widget.controller.itemCount} dipilih',
                         style: const TextStyle(
                           color: AppColors.textMuted,
                           fontWeight: FontWeight.w600,
@@ -601,7 +729,7 @@ class _SongPickerState extends State<_SongPicker> {
                     itemCount: results.length,
                     itemBuilder: (context, i) {
                       final song = results[i];
-                      final picked = state.inCell(song.id);
+                      final picked = widget.controller.contains(song.id);
                       return CheckboxListTile(
                         value: picked,
                         activeColor: AppColors.brown,
@@ -625,7 +753,7 @@ class _SongPickerState extends State<_SongPicker> {
                             color: AppColors.textMuted,
                           ),
                         ),
-                        onChanged: (_) => state.toggleCell(song.id),
+                        onChanged: (_) => widget.controller.toggle(song.id),
                       );
                     },
                   ),

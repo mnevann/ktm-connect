@@ -2,10 +2,16 @@ import 'package:flutter/material.dart';
 
 import 'screens/splash_screen.dart';
 import 'services/app_state.dart';
+import 'services/group_service.dart';
 import 'theme/app_theme.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  try {
+    await GroupService.initServer();
+  } catch (e) {
+    debugPrint('Server grup tidak tersedia: $e');
+  }
   runApp(KtmConnectApp(state: AppState()));
 }
 

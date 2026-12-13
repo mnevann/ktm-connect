@@ -6,7 +6,7 @@ import '../models/song.dart';
 import '../services/app_state.dart';
 import '../theme/app_colors.dart';
 import '../widgets/ktm_logo.dart';
-import 'cell_screen.dart';
+import 'group_screen.dart';
 import 'song_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -58,39 +58,46 @@ class _HomeScreenState extends State<HomeScreen> {
 
           return Scaffold(
             body: _tab == 2
-                ? CellTab(state: widget.state)
+                ? SelTab(state: widget.state, group: widget.state.group)
                 : Column(
-              children: [
-                _Header(
-                  title: favorites ? 'Favorit' : 'Buku Lagu',
-                  subtitle: favorites
-                      ? '${widget.state.favoriteSongs.length} lagu tersimpan'
-                      : '${widget.state.songs.length} lagu · Buku Camping KTM',
-                  controller: _search,
-                  query: _query,
-                  onQuery: (v) => setState(() => _query = v),
-                ),
-                if (!favorites)
-                  _CategoryBar(
-                    categories: _categories(widget.state.songs),
-                    selected: _category,
-                    onSelected: (c) => setState(() => _category = c),
-                  ),
-                Expanded(
-                  child: results.isEmpty
-                      ? _EmptyState(
-                          favorites: favorites,
-                          searching: _query.isNotEmpty,
-                        )
-                      : ListView.builder(
-                          padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                          itemCount: results.length,
-                          itemBuilder: (context, i) =>
-                              _SongTile(song: results[i], state: widget.state),
+                    children: [
+                      _Header(
+                        title: favorites ? 'Favorit' : 'Buku Lagu',
+                        subtitle: favorites
+                            ? '${widget.state.favoriteSongs.length} lagu tersimpan'
+                            : '${widget.state.songs.length} lagu · Buku Camping KTM',
+                        controller: _search,
+                        query: _query,
+                        onQuery: (v) => setState(() => _query = v),
+                      ),
+                      if (!favorites)
+                        _CategoryBar(
+                          categories: _categories(widget.state.songs),
+                          selected: _category,
+                          onSelected: (c) => setState(() => _category = c),
                         ),
-                ),
-              ],
-            ),
+                      Expanded(
+                        child: results.isEmpty
+                            ? _EmptyState(
+                                favorites: favorites,
+                                searching: _query.isNotEmpty,
+                              )
+                            : ListView.builder(
+                                padding: const EdgeInsets.fromLTRB(
+                                  16,
+                                  8,
+                                  16,
+                                  24,
+                                ),
+                                itemCount: results.length,
+                                itemBuilder: (context, i) => _SongTile(
+                                  song: results[i],
+                                  state: widget.state,
+                                ),
+                              ),
+                      ),
+                    ],
+                  ),
             bottomNavigationBar: DecoratedBox(
               decoration: const BoxDecoration(
                 border: Border(top: BorderSide(color: AppColors.line)),

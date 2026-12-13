@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../models/cell_controller.dart';
 import '../models/song.dart';
+import '../services/group_service.dart';
 import '../services/app_state.dart';
 import '../theme/app_colors.dart';
 import '../utils/chord_utils.dart';
@@ -29,12 +31,17 @@ class _SongScreenState extends State<SongScreen> {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: widget.state,
+      listenable: Listenable.merge([widget.state, widget.state.group]),
       builder: (context, _) {
         final version = song.versions[_versionIndex];
         final preferFlat = keyPrefersFlat(version.key);
         final fav = widget.state.isFavorite(song.id);
-        final inCell = widget.state.inCell(song.id);
+        final group = widget.state.group;
+        // Di grup, hanya WL yang menambah lagu ke daftar bersama.
+        final CellListController? cellList = group.joined
+            ? (group.isWL ? GroupCellController(group) : null)
+            : LocalCellController(widget.state);
+        final inCell = cellList?.contains(song.id) ?? false;
         final fontSize = widget.state.lyricFontSize;
         final key = transposeKey(
           version.key,
@@ -77,36 +84,34 @@ class _SongScreenState extends State<SongScreen> {
                     ),
                     onPressed: () => widget.state.toggleFavorite(song.id),
                   ),
-                  IconButton(
-                    tooltip: inCell
-                        ? 'Hapus dari lagu sel'
-                        : 'Tambah ke lagu sel',
-                    icon: Icon(
-                      inCell
-                          ? Icons.playlist_add_check_rounded
-                          : Icons.playlist_add_rounded,
-                      color: inCell ? AppColors.gold : AppColors.white,
-                    ),
-                    onPressed: () {
-                      widget.state.toggleCell(
-                        song.id,
-                        versionIndex: _versionIndex,
-                      );
-                      ScaffoldMessenger.of(context)
-                        ..hideCurrentSnackBar()
-                        ..showSnackBar(
-                          SnackBar(
-                            behavior: SnackBarBehavior.floating,
-                            backgroundColor: AppColors.brownDeep,
-                            content: Text(
-                              inCell
-                                  ? 'Dihapus dari lagu sel'
-                                  : 'Ditambahkan ke lagu sel',
+                  if (cellList != null)
+                    IconButton(
+                      tooltip: inCell
+                          ? 'Hapus dari lagu sel'
+                          : 'Tambah ke lagu sel',
+                      icon: Icon(
+                        inCell
+                            ? Icons.playlist_add_check_rounded
+                            : Icons.playlist_add_rounded,
+                        color: inCell ? AppColors.gold : AppColors.white,
+                      ),
+                      onPressed: () {
+                        cellList.toggle(song.id, versionIndex: _versionIndex);
+                        ScaffoldMessenger.of(context)
+                          ..hideCurrentSnackBar()
+                          ..showSnackBar(
+                            SnackBar(
+                              behavior: SnackBarBehavior.floating,
+                              backgroundColor: AppColors.brownDeep,
+                              content: Text(
+                                inCell
+                                    ? 'Dihapus dari lagu sel'
+                                    : 'Ditambahkan ke lagu sel',
+                              ),
                             ),
-                          ),
-                        );
-                    },
-                  ),
+                          );
+                      },
+                    ),
                   const SizedBox(width: 4),
                 ],
                 flexibleSpace: FlexibleSpaceBar(

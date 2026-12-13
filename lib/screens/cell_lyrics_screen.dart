@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../models/cell_controller.dart';
 import '../services/app_state.dart';
 import '../services/cell_pdf_export.dart';
 import '../theme/app_colors.dart';
@@ -7,16 +8,21 @@ import '../utils/lyrics.dart';
 
 /// Lirik semua lagu sel, tanpa chord, untuk dipegang anggota saat bernyanyi.
 class CellLyricsScreen extends StatelessWidget {
-  const CellLyricsScreen({super.key, required this.state});
+  const CellLyricsScreen({
+    super.key,
+    required this.state,
+    required this.controller,
+  });
 
   final AppState state;
+  final CellListController controller;
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: state,
+      listenable: Listenable.merge([state, controller]),
       builder: (context, _) {
-        final songs = state.cellSongs;
+        final songs = controller.songs;
         final size = state.lyricFontSize;
         return Scaffold(
           backgroundColor: AppColors.white,
@@ -45,7 +51,7 @@ class CellLyricsScreen extends StatelessWidget {
               IconButton(
                 tooltip: 'Download PDF',
                 icon: const Icon(Icons.picture_as_pdf_outlined),
-                onPressed: () => downloadCellPdf(context, state),
+                onPressed: () => downloadCellPdf(context, controller),
               ),
             ],
           ),
@@ -58,7 +64,7 @@ class CellLyricsScreen extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(24, 24, 24, 48),
                   children: [
                     Text(
-                      state.cell.title,
+                      controller.title,
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontWeight: FontWeight.w700,

@@ -3,23 +3,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:printing/printing.dart';
 
+import '../models/cell_controller.dart';
 import '../theme/app_colors.dart';
 import '../utils/lyrics.dart';
-import 'app_state.dart';
 import 'cell_pdf.dart';
 import 'pdf_share.dart';
 import 'pdf_share_stub.dart' if (dart.library.js_interop) 'pdf_share_web.dart';
 
 /// Membuat PDF lagu sel dari state aplikasi.
-Future<Uint8List> cellPdfBytes(AppState state) async {
+Future<Uint8List> cellPdfBytes(CellListController state) async {
   final fonts = CellPdfFonts(
     regular: await rootBundle.load('assets/fonts/Arimo-Regular.ttf'),
     bold: await rootBundle.load('assets/fonts/Arimo-Bold.ttf'),
   );
   return buildCellPdf(
-    title: state.cell.title,
+    title: state.title,
     songs: [
-      for (final (song, version) in state.cellSongs)
+      for (final (song, version) in state.songs)
         CellPdfSong(song.displayTitle, lyricLines(version.chordPro)),
     ],
     fonts: fonts,
@@ -46,9 +46,12 @@ bool get _isMobileWeb =>
 /// - Web di HP (iPhone/Android): share sheet bawaan HP, jadi bisa
 ///   "Simpan ke Files", kirim ke WhatsApp, dll.
 /// - Web di laptop: file langsung terunduh.
-Future<void> downloadCellPdf(BuildContext context, AppState state) async {
+Future<void> downloadCellPdf(
+  BuildContext context,
+  CellListController state,
+) async {
   final bytes = await cellPdfBytes(state);
-  final name = cellPdfFileName(state.cell.title);
+  final name = cellPdfFileName(state.title);
 
   if (_isMobileWeb) {
     var result = await sharePdfOnWeb(bytes, name);
@@ -90,10 +93,7 @@ Future<WebShareResult> _askToShare(
               ),
             ),
             const SizedBox(height: 4),
-            Text(
-              name,
-              style: const TextStyle(color: AppColors.textMuted),
-            ),
+            Text(name, style: const TextStyle(color: AppColors.textMuted)),
             const SizedBox(height: 18),
             FilledButton.icon(
               style: FilledButton.styleFrom(

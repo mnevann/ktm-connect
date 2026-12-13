@@ -1,0 +1,863 @@
+{
+ "prayers": [
+  {
+   "id": "syafaat",
+   "group": "Doa Sel",
+   "title": "Doa Syafaat",
+   "subtitle": "Template untuk yang bertugas syafaat",
+   "source": "Template Doa Syafaat KTM (format tidak baku, bisa jadi pedoman).",
+   "blocks": [
+    {
+     "t": "note",
+     "v": "Format ini TIDAK BAKU, tapi bisa jadi pedoman buat yang tugas syafaat."
+    },
+    {
+     "t": "note",
+     "v": "Tanyakan dulu ke teman-teman, ada yang mau titip doa untuk didoakan bersama?"
+    },
+    {
+     "t": "head",
+     "v": "Untuk pengajaran"
+    },
+    {
+     "t": "text",
+     "v": "Tuhan, terima kasih untuk pengajaran hari ini, yaitu (sebutkan materi pengajaran). Bimbinglah kami agar dapat melaksanakan pengajaran ini dan semoga menghasilkan buah yang baik dan berguna bagi kami."
+    },
+    {
+     "t": "note",
+     "v": "Silakan ditambah atau dikurangi sesuai situasi."
+    },
+    {
+     "t": "head",
+     "v": "Untuk Gereja"
+    },
+    {
+     "t": "text",
+     "v": "Tuhan, pada malam hari ini, kami juga ingin berdoa bagi Bapa Paus Leo XIV dan para uskup serta romo. Bimbinglah mereka, Tuhan, agar mereka selalu diberikan kekuatan dan kesehatan dalam menjalankan tanggung jawabnya dan dapat membimbing seluruh umat Katolik untuk menyadari kehadiran-Mu, dan seluruh umat dapat bersatu hati memuji, memuliakan, dan mencintai Engkau."
+    },
+    {
+     "t": "resp",
+     "v": "Marilah kita mohon..."
+    },
+    {
+     "t": "head",
+     "v": "Untuk para selibater"
+    },
+    {
+     "t": "text",
+     "v": "Kami juga ingin berdoa bagi suster Putri Karmel, Frater CSE, dan semua selibater dari kongregasi lainnya. Semoga mereka selalu Engkau berikan kekuatan, kesehatan, dan kesetiaan agar dapat menjalankan tugas dan tanggung jawabnya untuk melayani umat-Mu dan menjaga hatinya dalam memenuhi panggilan-Mu selalu."
+    },
+    {
+     "t": "resp",
+     "v": "Marilah kita mohon..."
+    },
+    {
+     "t": "head",
+     "v": "Untuk tempat sel"
+    },
+    {
+     "t": "text",
+     "v": "Kami juga ingin berdoa bagi rumah (nama)/Gereja yang kami pakai untuk sel hari ini. Tuhan, berkatilah (rumah ini/Gereja ini) agar selalu dapat menjadi rumah doa-Mu. Berkatilah (nama pemilik) dan seisi rumah (atau Gereja) ini agar selalu diberikan berkat dan kesehatan, serta setiap orang yang menggunakannya dapat memuji dan memuliakan nama-Mu selalu."
+    },
+    {
+     "t": "resp",
+     "v": "Marilah kita mohon..."
+    },
+    {
+     "t": "head",
+     "v": "Untuk yang belum hadir"
+    },
+    {
+     "t": "text",
+     "v": "Kami juga ingin berdoa bagi teman-teman kami yang belum dapat hadir dalam pertemuan sel hari ini. Bapa, berkatilah mereka dalam kegiatan mereka hari ini. Sertailah mereka dalam aktivitas mereka saat ini dan semoga mereka dapat berkumpul dengan kami dalam pertemuan sel minggu depan."
+    },
+    {
+     "t": "resp",
+     "v": "Marilah kita mohon..."
+    },
+    {
+     "t": "head",
+     "v": "Ujud pribadi"
+    },
+    {
+     "t": "text",
+     "v": "Teman-teman, mari kita sampaikan ujud-ujud doa kita kepada Bapa..."
+    },
+    {
+     "t": "head",
+     "v": "Saling mendoakan"
+    },
+    {
+     "t": "text",
+     "v": "Teman-teman, mari kita doakan teman di sebelah kiri kita."
+    },
+    {
+     "t": "note",
+     "v": "Jangan buru-buru, beri waktu untuk doa."
+    },
+    {
+     "t": "resp",
+     "v": "Amin."
+    },
+    {
+     "t": "text",
+     "v": "Mari kita doakan teman di sebelah kanan kita."
+    },
+    {
+     "t": "note",
+     "v": "Jangan buru-buru, beri waktu untuk doa."
+    },
+    {
+     "t": "resp",
+     "v": "Amin."
+    },
+    {
+     "t": "head",
+     "v": "Penutup"
+    },
+    {
+     "t": "text",
+     "v": "Mari bersama kita doakan Doa Penyerahan."
+    },
+    {
+     "t": "note",
+     "v": "Buka Doa Penyerahan di daftar doa."
+    }
+   ]
+  },
+  {
+   "id": "penyerahan",
+   "group": "Doa Sel",
+   "title": "Doa Penyerahan",
+   "subtitle": "Komunitas Tritunggal Mahakudus",
+   "source": "Lembar Doa Penyerahan KTM.",
+   "blocks": [
+    {
+     "t": "center",
+     "v": "Allah Tritunggal yang Mahakudus, Bapa, Putera, dan Roh Kudus, kami bersyukur dan berterima kasih atas segala kasih dan rahmat yang telah kami peroleh hingga saat ini."
+    },
+    {
+     "t": "center",
+     "v": "Pada permulaan hari ini kami menyerahkan Bapak Pendiri dan seluruh anggota komunitas: para suster Putri Karmel, para Frater CSE dan saudara-saudari dari Komunitas Tritunggal Mahakudus beserta segala rencana kerja kami ke dalam penyelenggaraan-Mu. Kami serahkan diri kami seutuhnya kepada-Mu. Bentuklah, ubahlah, pakailah kami sesuai dengan kehendak-Mu."
+    },
+    {
+     "t": "center",
+     "v": "Bimbinglah kami agar kami senantiasa sadar untuk hidup di hadirat-Mu, siang malam berjaga-jaga dalam doa dan merenungkan hukum-Mu. Berkatilah kami agar kami dapat menghayati semangat dan cara hidup yang telah Kau nyatakan melalui Bapak Pendiri kami, serta melaksanakan cinta persaudaraan yang tulus ikhlas dalam kehidupan sehari-hari."
+    },
+    {
+     "t": "center",
+     "v": "Pakailah kami sebagai saluran cinta kasih-Mu kepada sesama, serta alat-Mu yang peka dan rela guna terlaksananya kehendak dan rencana keselamatan-Mu di dunia ini. Penuhilah hati kami dengan cinta dan kuasa-Mu agar kami terbuka terhadap karya dan bimbingan Roh Kudus."
+    },
+    {
+     "t": "center",
+     "v": "Mohonkanlah bagi kami ya Santa Maria Bunda Allah kesucian, kemurnian dan karunia-karunia Roh Kudus dalam hidup dan pelayanan kami. Lindungilah kami dalam naungan skapulir suci dan mantol keibuan serta hatimu yang tersuci agar saat godaan dunia datang dan begitu memikat, kami tetap teguh dan setia dalam jalan Puteramu."
+    },
+    {
+     "t": "center",
+     "v": "Lindungilah dan tolonglah kami ya Malaikat Agung St. Mikhael dalam pertempuran melawan kekejian dan tipu daya iblis. Usirlah kembali ke dalam neraka, iblis beserta dengan seluruh bala tentara roh jahatnya yang berkeliaran di dunia untuk membinasakan jiwa-jiwa. Biarlah Tuhan mengambil semua kekuasaannya yang merugikan kami sehingga hidup kami menjadi pujian bagi kemuliaan Allah kini dan selama-lamanya. Amin."
+    }
+   ]
+  },
+  {
+   "id": "rosario_gembira",
+   "group": "Doa Rosario",
+   "title": "Peristiwa Gembira",
+   "subtitle": "Senin dan Sabtu, juga masa Adven dan Natal",
+   "source": "Doa pokok Gereja Katolik. Urutan dan judul peristiwa dicek dengan Panduan Doa Rosario (detik.com, 2024).",
+   "blocks": [
+    {
+     "t": "head",
+     "v": "Pembukaan"
+    },
+    {
+     "t": "note",
+     "v": "Tanda Salib"
+    },
+    {
+     "t": "text",
+     "v": "Dalam nama Bapa dan Putra dan Roh Kudus. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Aku Percaya"
+    },
+    {
+     "t": "text",
+     "v": "Aku percaya akan Allah, Bapa yang mahakuasa, pencipta langit dan bumi; dan akan Yesus Kristus, Putra-Nya yang tunggal, Tuhan kita, yang dikandung dari Roh Kudus, dilahirkan oleh Perawan Maria; yang menderita sengsara dalam pemerintahan Pontius Pilatus; disalibkan, wafat, dan dimakamkan; yang turun ke tempat penantian, pada hari ketiga bangkit dari antara orang mati; yang naik ke surga, duduk di sebelah kanan Allah Bapa yang mahakuasa; dari situ Ia akan datang mengadili orang yang hidup dan mati. Aku percaya akan Roh Kudus, Gereja Katolik yang kudus, persekutuan para kudus, pengampunan dosa, kebangkitan badan, kehidupan kekal. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x)"
+    },
+    {
+     "t": "text",
+     "v": "Bapa kami yang ada di surga, dimuliakanlah nama-Mu. Datanglah kerajaan-Mu. Jadilah kehendak-Mu di atas bumi seperti di dalam surga. Berilah kami rezeki pada hari ini, dan ampunilah kesalahan kami, seperti kami pun mengampuni yang bersalah kepada kami. Dan janganlah masukkan kami ke dalam pencobaan, tetapi bebaskanlah kami dari yang jahat. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Salam Maria (3x), untuk iman, harapan, dan kasih"
+    },
+    {
+     "t": "text",
+     "v": "Salam Maria, penuh rahmat, Tuhan sertamu. Terpujilah engkau di antara wanita, dan terpujilah buah tubuhmu, Yesus. Santa Maria, bunda Allah, doakanlah kami yang berdosa ini sekarang dan waktu kami mati. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Kemuliaan"
+    },
+    {
+     "t": "text",
+     "v": "Kemuliaan kepada Bapa dan Putra dan Roh Kudus, seperti pada permulaan, sekarang, selalu, dan sepanjang segala abad. Amin."
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 1"
+    },
+    {
+     "t": "center",
+     "v": "Maria menerima kabar gembira dari Malaikat Gabriel"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 2"
+    },
+    {
+     "t": "center",
+     "v": "Maria mengunjungi Elisabet, saudarinya"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 3"
+    },
+    {
+     "t": "center",
+     "v": "Yesus dilahirkan di Betlehem"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 4"
+    },
+    {
+     "t": "center",
+     "v": "Yesus dipersembahkan dalam Bait Allah"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 5"
+    },
+    {
+     "t": "center",
+     "v": "Yesus diketemukan dalam Bait Allah"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Doa-doa"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami"
+    },
+    {
+     "t": "text",
+     "v": "Bapa kami yang ada di surga, dimuliakanlah nama-Mu. Datanglah kerajaan-Mu. Jadilah kehendak-Mu di atas bumi seperti di dalam surga. Berilah kami rezeki pada hari ini, dan ampunilah kesalahan kami, seperti kami pun mengampuni yang bersalah kepada kami. Dan janganlah masukkan kami ke dalam pencobaan, tetapi bebaskanlah kami dari yang jahat. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Salam Maria"
+    },
+    {
+     "t": "text",
+     "v": "Salam Maria, penuh rahmat, Tuhan sertamu. Terpujilah engkau di antara wanita, dan terpujilah buah tubuhmu, Yesus. Santa Maria, bunda Allah, doakanlah kami yang berdosa ini sekarang dan waktu kami mati. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Kemuliaan"
+    },
+    {
+     "t": "text",
+     "v": "Kemuliaan kepada Bapa dan Putra dan Roh Kudus, seperti pada permulaan, sekarang, selalu, dan sepanjang segala abad. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Ya Yesus yang baik (Doa Fatima)"
+    },
+    {
+     "t": "text",
+     "v": "Ya Yesus yang baik, ampunilah dosa-dosa kami. Selamatkanlah kami dari api neraka, dan hantarlah jiwa-jiwa ke surga, terlebih jiwa-jiwa yang sangat membutuhkan kerahiman-Mu. Amin."
+    },
+    {
+     "t": "head",
+     "v": "Penutup"
+    },
+    {
+     "t": "note",
+     "v": "Tutup dengan doa penutup Rosario dari buku doa yang biasa dipakai sel, lalu Tanda Salib."
+    },
+    {
+     "t": "text",
+     "v": "Dalam nama Bapa dan Putra dan Roh Kudus. Amin."
+    }
+   ]
+  },
+  {
+   "id": "rosario_sedih",
+   "group": "Doa Rosario",
+   "title": "Peristiwa Sedih",
+   "subtitle": "Selasa dan Jumat, juga masa Prapaskah",
+   "source": "Doa pokok Gereja Katolik. Urutan dan judul peristiwa dicek dengan Panduan Doa Rosario (detik.com, 2024).",
+   "blocks": [
+    {
+     "t": "head",
+     "v": "Pembukaan"
+    },
+    {
+     "t": "note",
+     "v": "Tanda Salib"
+    },
+    {
+     "t": "text",
+     "v": "Dalam nama Bapa dan Putra dan Roh Kudus. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Aku Percaya"
+    },
+    {
+     "t": "text",
+     "v": "Aku percaya akan Allah, Bapa yang mahakuasa, pencipta langit dan bumi; dan akan Yesus Kristus, Putra-Nya yang tunggal, Tuhan kita, yang dikandung dari Roh Kudus, dilahirkan oleh Perawan Maria; yang menderita sengsara dalam pemerintahan Pontius Pilatus; disalibkan, wafat, dan dimakamkan; yang turun ke tempat penantian, pada hari ketiga bangkit dari antara orang mati; yang naik ke surga, duduk di sebelah kanan Allah Bapa yang mahakuasa; dari situ Ia akan datang mengadili orang yang hidup dan mati. Aku percaya akan Roh Kudus, Gereja Katolik yang kudus, persekutuan para kudus, pengampunan dosa, kebangkitan badan, kehidupan kekal. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x)"
+    },
+    {
+     "t": "text",
+     "v": "Bapa kami yang ada di surga, dimuliakanlah nama-Mu. Datanglah kerajaan-Mu. Jadilah kehendak-Mu di atas bumi seperti di dalam surga. Berilah kami rezeki pada hari ini, dan ampunilah kesalahan kami, seperti kami pun mengampuni yang bersalah kepada kami. Dan janganlah masukkan kami ke dalam pencobaan, tetapi bebaskanlah kami dari yang jahat. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Salam Maria (3x), untuk iman, harapan, dan kasih"
+    },
+    {
+     "t": "text",
+     "v": "Salam Maria, penuh rahmat, Tuhan sertamu. Terpujilah engkau di antara wanita, dan terpujilah buah tubuhmu, Yesus. Santa Maria, bunda Allah, doakanlah kami yang berdosa ini sekarang dan waktu kami mati. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Kemuliaan"
+    },
+    {
+     "t": "text",
+     "v": "Kemuliaan kepada Bapa dan Putra dan Roh Kudus, seperti pada permulaan, sekarang, selalu, dan sepanjang segala abad. Amin."
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 1"
+    },
+    {
+     "t": "center",
+     "v": "Yesus berdoa kepada Bapa-Nya di surga dalam sakratul maut"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 2"
+    },
+    {
+     "t": "center",
+     "v": "Yesus didera"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 3"
+    },
+    {
+     "t": "center",
+     "v": "Yesus dimahkotai duri"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 4"
+    },
+    {
+     "t": "center",
+     "v": "Yesus memanggul salib-Nya ke Gunung Kalvari"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 5"
+    },
+    {
+     "t": "center",
+     "v": "Yesus wafat di salib"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Doa-doa"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami"
+    },
+    {
+     "t": "text",
+     "v": "Bapa kami yang ada di surga, dimuliakanlah nama-Mu. Datanglah kerajaan-Mu. Jadilah kehendak-Mu di atas bumi seperti di dalam surga. Berilah kami rezeki pada hari ini, dan ampunilah kesalahan kami, seperti kami pun mengampuni yang bersalah kepada kami. Dan janganlah masukkan kami ke dalam pencobaan, tetapi bebaskanlah kami dari yang jahat. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Salam Maria"
+    },
+    {
+     "t": "text",
+     "v": "Salam Maria, penuh rahmat, Tuhan sertamu. Terpujilah engkau di antara wanita, dan terpujilah buah tubuhmu, Yesus. Santa Maria, bunda Allah, doakanlah kami yang berdosa ini sekarang dan waktu kami mati. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Kemuliaan"
+    },
+    {
+     "t": "text",
+     "v": "Kemuliaan kepada Bapa dan Putra dan Roh Kudus, seperti pada permulaan, sekarang, selalu, dan sepanjang segala abad. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Ya Yesus yang baik (Doa Fatima)"
+    },
+    {
+     "t": "text",
+     "v": "Ya Yesus yang baik, ampunilah dosa-dosa kami. Selamatkanlah kami dari api neraka, dan hantarlah jiwa-jiwa ke surga, terlebih jiwa-jiwa yang sangat membutuhkan kerahiman-Mu. Amin."
+    },
+    {
+     "t": "head",
+     "v": "Penutup"
+    },
+    {
+     "t": "note",
+     "v": "Tutup dengan doa penutup Rosario dari buku doa yang biasa dipakai sel, lalu Tanda Salib."
+    },
+    {
+     "t": "text",
+     "v": "Dalam nama Bapa dan Putra dan Roh Kudus. Amin."
+    }
+   ]
+  },
+  {
+   "id": "rosario_mulia",
+   "group": "Doa Rosario",
+   "title": "Peristiwa Mulia",
+   "subtitle": "Rabu dan Minggu, juga masa Paskah",
+   "source": "Doa pokok Gereja Katolik. Urutan dan judul peristiwa dicek dengan Panduan Doa Rosario (detik.com, 2024).",
+   "blocks": [
+    {
+     "t": "head",
+     "v": "Pembukaan"
+    },
+    {
+     "t": "note",
+     "v": "Tanda Salib"
+    },
+    {
+     "t": "text",
+     "v": "Dalam nama Bapa dan Putra dan Roh Kudus. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Aku Percaya"
+    },
+    {
+     "t": "text",
+     "v": "Aku percaya akan Allah, Bapa yang mahakuasa, pencipta langit dan bumi; dan akan Yesus Kristus, Putra-Nya yang tunggal, Tuhan kita, yang dikandung dari Roh Kudus, dilahirkan oleh Perawan Maria; yang menderita sengsara dalam pemerintahan Pontius Pilatus; disalibkan, wafat, dan dimakamkan; yang turun ke tempat penantian, pada hari ketiga bangkit dari antara orang mati; yang naik ke surga, duduk di sebelah kanan Allah Bapa yang mahakuasa; dari situ Ia akan datang mengadili orang yang hidup dan mati. Aku percaya akan Roh Kudus, Gereja Katolik yang kudus, persekutuan para kudus, pengampunan dosa, kebangkitan badan, kehidupan kekal. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x)"
+    },
+    {
+     "t": "text",
+     "v": "Bapa kami yang ada di surga, dimuliakanlah nama-Mu. Datanglah kerajaan-Mu. Jadilah kehendak-Mu di atas bumi seperti di dalam surga. Berilah kami rezeki pada hari ini, dan ampunilah kesalahan kami, seperti kami pun mengampuni yang bersalah kepada kami. Dan janganlah masukkan kami ke dalam pencobaan, tetapi bebaskanlah kami dari yang jahat. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Salam Maria (3x), untuk iman, harapan, dan kasih"
+    },
+    {
+     "t": "text",
+     "v": "Salam Maria, penuh rahmat, Tuhan sertamu. Terpujilah engkau di antara wanita, dan terpujilah buah tubuhmu, Yesus. Santa Maria, bunda Allah, doakanlah kami yang berdosa ini sekarang dan waktu kami mati. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Kemuliaan"
+    },
+    {
+     "t": "text",
+     "v": "Kemuliaan kepada Bapa dan Putra dan Roh Kudus, seperti pada permulaan, sekarang, selalu, dan sepanjang segala abad. Amin."
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 1"
+    },
+    {
+     "t": "center",
+     "v": "Yesus bangkit dari kematian"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 2"
+    },
+    {
+     "t": "center",
+     "v": "Yesus naik ke surga"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 3"
+    },
+    {
+     "t": "center",
+     "v": "Roh Kudus turun atas para Rasul"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 4"
+    },
+    {
+     "t": "center",
+     "v": "Maria diangkat ke surga"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 5"
+    },
+    {
+     "t": "center",
+     "v": "Maria dimahkotai di surga"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Doa-doa"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami"
+    },
+    {
+     "t": "text",
+     "v": "Bapa kami yang ada di surga, dimuliakanlah nama-Mu. Datanglah kerajaan-Mu. Jadilah kehendak-Mu di atas bumi seperti di dalam surga. Berilah kami rezeki pada hari ini, dan ampunilah kesalahan kami, seperti kami pun mengampuni yang bersalah kepada kami. Dan janganlah masukkan kami ke dalam pencobaan, tetapi bebaskanlah kami dari yang jahat. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Salam Maria"
+    },
+    {
+     "t": "text",
+     "v": "Salam Maria, penuh rahmat, Tuhan sertamu. Terpujilah engkau di antara wanita, dan terpujilah buah tubuhmu, Yesus. Santa Maria, bunda Allah, doakanlah kami yang berdosa ini sekarang dan waktu kami mati. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Kemuliaan"
+    },
+    {
+     "t": "text",
+     "v": "Kemuliaan kepada Bapa dan Putra dan Roh Kudus, seperti pada permulaan, sekarang, selalu, dan sepanjang segala abad. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Ya Yesus yang baik (Doa Fatima)"
+    },
+    {
+     "t": "text",
+     "v": "Ya Yesus yang baik, ampunilah dosa-dosa kami. Selamatkanlah kami dari api neraka, dan hantarlah jiwa-jiwa ke surga, terlebih jiwa-jiwa yang sangat membutuhkan kerahiman-Mu. Amin."
+    },
+    {
+     "t": "head",
+     "v": "Penutup"
+    },
+    {
+     "t": "note",
+     "v": "Tutup dengan doa penutup Rosario dari buku doa yang biasa dipakai sel, lalu Tanda Salib."
+    },
+    {
+     "t": "text",
+     "v": "Dalam nama Bapa dan Putra dan Roh Kudus. Amin."
+    }
+   ]
+  },
+  {
+   "id": "rosario_terang",
+   "group": "Doa Rosario",
+   "title": "Peristiwa Terang",
+   "subtitle": "Kamis",
+   "source": "Doa pokok Gereja Katolik. Urutan dan judul peristiwa dicek dengan Panduan Doa Rosario (detik.com, 2024).",
+   "blocks": [
+    {
+     "t": "head",
+     "v": "Pembukaan"
+    },
+    {
+     "t": "note",
+     "v": "Tanda Salib"
+    },
+    {
+     "t": "text",
+     "v": "Dalam nama Bapa dan Putra dan Roh Kudus. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Aku Percaya"
+    },
+    {
+     "t": "text",
+     "v": "Aku percaya akan Allah, Bapa yang mahakuasa, pencipta langit dan bumi; dan akan Yesus Kristus, Putra-Nya yang tunggal, Tuhan kita, yang dikandung dari Roh Kudus, dilahirkan oleh Perawan Maria; yang menderita sengsara dalam pemerintahan Pontius Pilatus; disalibkan, wafat, dan dimakamkan; yang turun ke tempat penantian, pada hari ketiga bangkit dari antara orang mati; yang naik ke surga, duduk di sebelah kanan Allah Bapa yang mahakuasa; dari situ Ia akan datang mengadili orang yang hidup dan mati. Aku percaya akan Roh Kudus, Gereja Katolik yang kudus, persekutuan para kudus, pengampunan dosa, kebangkitan badan, kehidupan kekal. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x)"
+    },
+    {
+     "t": "text",
+     "v": "Bapa kami yang ada di surga, dimuliakanlah nama-Mu. Datanglah kerajaan-Mu. Jadilah kehendak-Mu di atas bumi seperti di dalam surga. Berilah kami rezeki pada hari ini, dan ampunilah kesalahan kami, seperti kami pun mengampuni yang bersalah kepada kami. Dan janganlah masukkan kami ke dalam pencobaan, tetapi bebaskanlah kami dari yang jahat. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Salam Maria (3x), untuk iman, harapan, dan kasih"
+    },
+    {
+     "t": "text",
+     "v": "Salam Maria, penuh rahmat, Tuhan sertamu. Terpujilah engkau di antara wanita, dan terpujilah buah tubuhmu, Yesus. Santa Maria, bunda Allah, doakanlah kami yang berdosa ini sekarang dan waktu kami mati. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Kemuliaan"
+    },
+    {
+     "t": "text",
+     "v": "Kemuliaan kepada Bapa dan Putra dan Roh Kudus, seperti pada permulaan, sekarang, selalu, dan sepanjang segala abad. Amin."
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 1"
+    },
+    {
+     "t": "center",
+     "v": "Yesus dibaptis di Sungai Yordan"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 2"
+    },
+    {
+     "t": "center",
+     "v": "Yesus menyatakan diri-Nya dalam pesta pernikahan di Kana"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 3"
+    },
+    {
+     "t": "center",
+     "v": "Yesus memberitakan Kerajaan Allah dan menyerukan pertobatan"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 4"
+    },
+    {
+     "t": "center",
+     "v": "Yesus menampakkan kemuliaan-Nya"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Peristiwa 5"
+    },
+    {
+     "t": "center",
+     "v": "Yesus menetapkan Ekaristi"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami (1x) · Salam Maria (10x) · Kemuliaan · Ya Yesus yang baik"
+    },
+    {
+     "t": "head",
+     "v": "Doa-doa"
+    },
+    {
+     "t": "note",
+     "v": "Bapa Kami"
+    },
+    {
+     "t": "text",
+     "v": "Bapa kami yang ada di surga, dimuliakanlah nama-Mu. Datanglah kerajaan-Mu. Jadilah kehendak-Mu di atas bumi seperti di dalam surga. Berilah kami rezeki pada hari ini, dan ampunilah kesalahan kami, seperti kami pun mengampuni yang bersalah kepada kami. Dan janganlah masukkan kami ke dalam pencobaan, tetapi bebaskanlah kami dari yang jahat. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Salam Maria"
+    },
+    {
+     "t": "text",
+     "v": "Salam Maria, penuh rahmat, Tuhan sertamu. Terpujilah engkau di antara wanita, dan terpujilah buah tubuhmu, Yesus. Santa Maria, bunda Allah, doakanlah kami yang berdosa ini sekarang dan waktu kami mati. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Kemuliaan"
+    },
+    {
+     "t": "text",
+     "v": "Kemuliaan kepada Bapa dan Putra dan Roh Kudus, seperti pada permulaan, sekarang, selalu, dan sepanjang segala abad. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Ya Yesus yang baik (Doa Fatima)"
+    },
+    {
+     "t": "text",
+     "v": "Ya Yesus yang baik, ampunilah dosa-dosa kami. Selamatkanlah kami dari api neraka, dan hantarlah jiwa-jiwa ke surga, terlebih jiwa-jiwa yang sangat membutuhkan kerahiman-Mu. Amin."
+    },
+    {
+     "t": "head",
+     "v": "Penutup"
+    },
+    {
+     "t": "note",
+     "v": "Tutup dengan doa penutup Rosario dari buku doa yang biasa dipakai sel, lalu Tanda Salib."
+    },
+    {
+     "t": "text",
+     "v": "Dalam nama Bapa dan Putra dan Roh Kudus. Amin."
+    }
+   ]
+  },
+  {
+   "id": "novena_theresia",
+   "group": "Novena",
+   "title": "Novena 24 Kemuliaan",
+   "subtitle": "Kepada St. Theresia dari Kanak-kanak Yesus",
+   "source": "Cara doa mengikuti \"Novena of the Twenty-four Glory Bes\" (EWTN). Teks Kemuliaan: doa pokok Gereja Katolik.",
+   "blocks": [
+    {
+     "t": "note",
+     "v": "Novena ini cocok untuk Sel Theresia Lisieux. Didoakan 9 hari berturut-turut, boleh kapan saja, terutama menjelang pestanya tanggal 1 Oktober."
+    },
+    {
+     "t": "head",
+     "v": "Cara berdoa"
+    },
+    {
+     "t": "text",
+     "v": "1. Awali dengan Tanda Salib."
+    },
+    {
+     "t": "text",
+     "v": "2. Sampaikan ujud novena kepada Allah, dengan perantaraan St. Theresia dari Kanak-kanak Yesus."
+    },
+    {
+     "t": "text",
+     "v": "3. Doakan Kemuliaan 24 kali, sebagai ucapan syukur kepada Allah atas 24 tahun hidup St. Theresia."
+    },
+    {
+     "t": "text",
+     "v": "4. Lakukan setiap hari selama 9 hari."
+    },
+    {
+     "t": "text",
+     "v": "5. Tutup dengan Tanda Salib."
+    },
+    {
+     "t": "head",
+     "v": "Tanda Salib"
+    },
+    {
+     "t": "text",
+     "v": "Dalam nama Bapa dan Putra dan Roh Kudus. Amin."
+    },
+    {
+     "t": "head",
+     "v": "Kemuliaan (24x)"
+    },
+    {
+     "t": "text",
+     "v": "Kemuliaan kepada Bapa dan Putra dan Roh Kudus, seperti pada permulaan, sekarang, selalu, dan sepanjang segala abad. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Kalau sel punya teks doa novena sendiri, kirimkan dan akan ditambahkan di sini."
+    }
+   ]
+  }
+ ]
+}

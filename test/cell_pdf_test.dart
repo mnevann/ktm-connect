@@ -20,7 +20,9 @@ void main() {
 
   test('lyricLines joins chord syllables but keeps kata ulang', () {
     expect(
-      lyricLines("dengan sege-[D]nap hati\nLebih dari s’ga-lanya, sama-sama\nkepada-Mu selama-lamanya mu - li-a"),
+      lyricLines(
+        "dengan sege-[D]nap hati\nLebih dari s’ga-lanya, sama-sama\nkepada-Mu selama-lamanya mu - li-a",
+      ),
       [
         'dengan segenap hati',
         'Lebih dari s’galanya, sama-sama',
@@ -30,9 +32,9 @@ void main() {
   });
 
   test('builds a cell PDF like the sample', () async {
-    final json =
-        jsonDecode(File('assets/data/katalog-lagu-camping.json').readAsStringSync())
-            as Map<String, dynamic>;
+    final json = jsonDecode(
+      File('assets/data/katalog-lagu-camping.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final songs = (json['songs'] as List)
         .map((e) => Song.fromJson(e as Map<String, dynamic>))
         .toList();

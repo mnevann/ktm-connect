@@ -7,12 +7,16 @@ Aplikasi Flutter untuk Komunitas Tritunggal Mahakudus. Prototipe ini offline, ta
 - Katalog 548 lagu dari Buku Camping Jilid I + II, dengan pencarian judul/lirik dan filter kategori
 - Halaman lagu: chord tepat di atas suku kata, transpose naik/turun, ukuran tulisan, sembunyikan chord, pilihan versi kalau lagu ada di dua jilid
 - Favorit disimpan lokal di perangkat
+- Lagu Sel: pilih dan urutkan lagu untuk kegiatan sel, buka liriknya tanpa chord, atau download PDF dengan format yang sama dengan contoh "LAGU TL" (Letter, 2 kolom, Arial 9pt; dipakai font Arimo yang ukurannya identik dengan Arial)
+
+Versi web online: https://mnevann.github.io/ktm-connect/
 
 ## Menjalankan
 ```powershell
 flutter pub get
 flutter run                      # Android emulator / HP
 .\serve_web.ps1                  # versi web untuk dibuka di iPhone lewat WiFi (port 8080)
+.\deploy_web.ps1                 # update versi online di GitHub Pages
 ```
 
 ## Struktur folder

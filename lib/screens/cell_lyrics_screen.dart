@@ -45,7 +45,7 @@ class CellLyricsScreen extends StatelessWidget {
               IconButton(
                 tooltip: 'Download PDF',
                 icon: const Icon(Icons.picture_as_pdf_outlined),
-                onPressed: () => downloadCellPdf(state),
+                onPressed: () => downloadCellPdf(context, state),
               ),
             ],
           ),

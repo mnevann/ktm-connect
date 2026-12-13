@@ -106,7 +106,7 @@ class _CellTabState extends State<CellTab> {
   Future<void> _downloadPdf() async {
     setState(() => _exporting = true);
     try {
-      await downloadCellPdf(state);
+      await downloadCellPdf(context, state);
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

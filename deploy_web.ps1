@@ -1,13 +1,13 @@
 # Build versi web lalu upload ke GitHub Pages (branch gh-pages).
 # Hasilnya online di https://mnevann.github.io/ktm-connect/
 # Syarat: sudah login dengan `gh auth login`.
-$ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $gh = 'C:\Program Files\GitHub CLI\gh.exe'
 $out = Join-Path $env:TEMP 'ktm_pages'
 
 Set-Location $root
-flutter build web --release --base-href /ktm-connect/
+flutter build web --release --base-href /ktm-connect/ 2>$null
+if ($LASTEXITCODE -ne 0) { Write-Host 'Build web gagal'; exit 1 }
 
 if (Test-Path $out) { Remove-Item -Recurse -Force $out -Confirm:$false }
 Copy-Item -Recurse (Join-Path $root 'build\web') $out

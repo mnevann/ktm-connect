@@ -38,9 +38,12 @@ class _SongScreenState extends State<SongScreen> {
         final fav = widget.state.isFavorite(song.id);
         final group = widget.state.group;
         // Di grup, hanya WL yang menambah lagu ke daftar bersama.
-        final CellListController? cellList = group.joined
-            ? (group.isWL ? GroupCellController(group) : null)
-            : LocalCellController(widget.state);
+        // Lagu sel hanya ada di dalam grup, dan hanya WL / Pelayan Sel
+        // yang bisa menambah lagu.
+        final CellListController? cellList =
+            group.joined && group.canEditSetlist
+            ? GroupCellController(group)
+            : null;
         final inCell = cellList?.contains(song.id) ?? false;
         final fontSize = widget.state.lyricFontSize;
         final key = transposeKey(

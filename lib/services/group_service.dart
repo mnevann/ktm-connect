@@ -31,6 +31,8 @@ class GroupService extends ChangeNotifier {
   CellGroup? group;
   List<GroupMember> members = const [];
   CellList setlist = CellList.empty();
+  List<EvalPerson> evalPeople = const [];
+  List<EvalEntry> evalEntries = const [];
   String savedName = '';
 
   RealtimeChannel? _channel;
@@ -49,6 +51,21 @@ class GroupService extends ChangeNotifier {
   bool get isWL => myRoles.contains(CellRole.wl);
   bool get isMusician => myRoles.contains(CellRole.musician);
   bool get isIntercessor => myRoles.contains(CellRole.intercessor);
+  MemberRank get myRank => me?.rank ?? MemberRank.member;
+
+  /// Pelayan Sel atau Admin: boleh atur role anggota lain, evaluasi, dan
+  /// mengeluarkan anggota.
+  bool get isLeader => myRank != MemberRank.member;
+  bool get isAdmin => myRank == MemberRank.admin;
+  bool get canEditSetlist => isWL || isLeader;
+
+  /// Boleh mengubah role tugas anggota ini?
+  bool canEditRolesOf(GroupMember m) => m.userId == myUserId || isLeader;
+
+  /// Boleh mengeluarkan anggota ini dari grup?
+  bool canKick(GroupMember m) =>
+      m.userId != myUserId &&
+      (isAdmin || (isLeader && m.rank != MemberRank.admin));
   bool get joined => group != null;
 
   static Future<void> initServer() async {
@@ -139,6 +156,7 @@ class GroupService extends ChangeNotifier {
     group = CellGroup.fromJson(g);
     await _loadMembers(gid);
     await _loadSetlist(gid);
+    await _loadEval(gid);
     error = null;
     notifyListeners();
   }
@@ -159,6 +177,22 @@ class GroupService extends ChangeNotifier {
         .eq('group_id', gid)
         .maybeSingle();
     setlist = _setlistFrom(row);
+  }
+
+  Future<void> _loadEval(String gid) async {
+    final people = await _db
+        .from('eval_people')
+        .select()
+        .eq('group_id', gid)
+        .order('created_at');
+    final entries = await _db
+        .from('eval_entries')
+        .select()
+        .eq('group_id', gid)
+        .order('task_date', ascending: false)
+        .order('created_at', ascending: false);
+    evalPeople = people.map(EvalPerson.fromJson).toList();
+    evalEntries = entries.map(EvalEntry.fromJson).toList();
   }
 
   CellList _setlistFrom(Map<String, dynamic>? row) {
@@ -189,8 +223,27 @@ class GroupService extends ChangeNotifier {
           filter: filter,
           callback: (_) async {
             await _loadMembers(gid);
+            if (me == null) {
+              // Dikeluarkan dari grup oleh Pelayan Sel / Admin.
+              await _forget();
+              return;
+            }
             notifyListeners();
           },
+        )
+        .onPostgresChanges(
+          event: PostgresChangeEvent.all,
+          schema: 'public',
+          table: 'eval_people',
+          filter: filter,
+          callback: (_) => _refreshEval(gid),
+        )
+        .onPostgresChanges(
+          event: PostgresChangeEvent.all,
+          schema: 'public',
+          table: 'eval_entries',
+          filter: filter,
+          callback: (_) => _refreshEval(gid),
         )
         .onPostgresChanges(
           event: PostgresChangeEvent.all,
@@ -210,6 +263,13 @@ class GroupService extends ChangeNotifier {
         });
   }
 
+  Future<void> _refreshEval(String gid) async {
+    try {
+      await _loadEval(gid);
+      notifyListeners();
+    } catch (_) {}
+  }
+
   // --- Role --------------------------------------------------------------
 
   Future<void> setRoles(String userId, Set<CellRole> roles) async {
@@ -217,9 +277,7 @@ class GroupService extends ChangeNotifier {
     if (gid == null) return;
     members = [
       for (final m in members)
-        m.userId == userId
-            ? GroupMember(userId: m.userId, name: m.name, roles: roles)
-            : m,
+        m.userId == userId ? m.copyWith(roles: roles) : m,
     ];
     notifyListeners();
     await _db
@@ -240,6 +298,124 @@ class GroupService extends ChangeNotifier {
         .update({'display_name': savedName})
         .eq('group_id', gid)
         .eq('user_id', uid);
+  }
+
+  // --- Pelayan Sel & Admin ---------------------------------------------
+
+  /// Pakai kode role. Mengembalikan pesan untuk ditampilkan.
+  Future<String> claimRank(String code) async {
+    final gid = group?.id;
+    if (gid == null || code.trim().isEmpty) return 'Isi kodenya dulu.';
+    try {
+      final res = await _db.rpc(
+        'claim_rank',
+        params: {'g': gid, 'code': code.trim()},
+      );
+      await _loadMembers(gid);
+      notifyListeners();
+      return switch (res) {
+        'admin' => 'Kamu sekarang Admin.',
+        'leader' => 'Kamu sekarang Pelayan Sel.',
+        _ => 'Kode role tidak cocok.',
+      };
+    } catch (_) {
+      return 'Gagal tersambung ke server. Coba lagi.';
+    }
+  }
+
+  /// Admin: atur kedudukan anggota lain (Anggota / Pelayan Sel).
+  /// Siapa pun boleh turun sendiri jadi Anggota.
+  Future<void> setRank(String userId, MemberRank rank) async {
+    final gid = group?.id;
+    if (gid == null) return;
+    await _db.rpc(
+      'set_rank',
+      params: {'g': gid, 'target': userId, 'new_rank': rank.id},
+    );
+    await _loadMembers(gid);
+    notifyListeners();
+  }
+
+  /// Admin saja: lihat kode Pelayan Sel grup ini.
+  Future<String?> leaderCode() async {
+    final gid = group?.id;
+    if (gid == null) return null;
+    return await _db.rpc('get_leader_code', params: {'g': gid}) as String?;
+  }
+
+  /// Admin saja: ganti kode Pelayan Sel (kode lama tidak berlaku lagi).
+  Future<String?> newLeaderCode() async {
+    final gid = group?.id;
+    if (gid == null) return null;
+    return await _db.rpc('new_leader_code', params: {'g': gid}) as String?;
+  }
+
+  /// Pelayan Sel / Admin: keluarkan anggota dari grup.
+  Future<void> kick(String userId) async {
+    final gid = group?.id;
+    if (gid == null) return;
+    members = members.where((m) => m.userId != userId).toList();
+    notifyListeners();
+    await _db
+        .from('members')
+        .delete()
+        .eq('group_id', gid)
+        .eq('user_id', userId);
+  }
+
+  // --- Evaluasi ----------------------------------------------------------
+
+  bool isStillMember(EvalPerson p) =>
+      p.userId != null && members.any((m) => m.userId == p.userId);
+
+  List<EvalEntry> entriesFor(String personId, [CellRole? task]) => [
+    for (final e in evalEntries)
+      if (e.personId == personId && (task == null || e.task == task)) e,
+  ];
+
+  Future<void> saveEval({
+    String? id,
+    required String personId,
+    required CellRole task,
+    required DateTime date,
+    required String note,
+  }) async {
+    final gid = group?.id;
+    if (gid == null) return;
+    final row = {
+      'group_id': gid,
+      'person_id': personId,
+      'task': task.id,
+      'task_date': dateOnly(date),
+      'note': note.trim(),
+      'updated_by': savedName,
+      'updated_at': DateTime.now().toUtc().toIso8601String(),
+    };
+    if (id == null) {
+      await _db.from('eval_entries').insert(row);
+    } else {
+      await _db.from('eval_entries').update(row).eq('id', id);
+    }
+    await _refreshEval(gid);
+  }
+
+  Future<void> deleteEval(String id) async {
+    final gid = group?.id;
+    if (gid == null) return;
+    evalEntries = evalEntries.where((e) => e.id != id).toList();
+    notifyListeners();
+    await _db.from('eval_entries').delete().eq('id', id);
+  }
+
+  /// Hapus nama dari evaluasi beserta semua catatannya (mis. nama dobel
+  /// karena gabung ulang dari HP baru).
+  Future<void> deleteEvalPerson(String personId) async {
+    final gid = group?.id;
+    if (gid == null) return;
+    evalPeople = evalPeople.where((p) => p.id != personId).toList();
+    evalEntries = evalEntries.where((e) => e.personId != personId).toList();
+    notifyListeners();
+    await _db.from('eval_people').delete().eq('id', personId);
   }
 
   // --- Daftar lagu bersama -----------------------------------------------
@@ -281,6 +457,8 @@ class GroupService extends ChangeNotifier {
     group = null;
     members = const [];
     setlist = CellList.empty();
+    evalPeople = const [];
+    evalEntries = const [];
     await _prefs.remove(_groupKey);
     notifyListeners();
   }
@@ -321,7 +499,7 @@ class GroupCellController implements CellListController {
   int get itemCount => group.setlist.items.length;
 
   @override
-  bool get canEdit => group.isWL;
+  bool get canEdit => group.canEditSetlist;
 
   @override
   bool contains(String songId) =>

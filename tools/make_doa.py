@@ -187,7 +187,34 @@ novena = {
     ],
 }
 
-data = {"prayers": [syafaat, penyerahan] + [rosario(k) for k in PERISTIWA] + [novena]}
+novena_tiga = {
+    "id": "novena_tiga_salam_maria", "group": "Novena", "title": "Novena 3x Salam Maria",
+    "subtitle": "Menghormati kuasa, kebijaksanaan, dan kasih Bunda Maria",
+    "source": "Devosi Tiga Salam Maria (tradisi St. Mechtildis), mengikuti Aleteia dan The Catholic Company. "
+              "Cara novena 9 hari mengikuti Medcom.id. Teks Salam Maria dan Kemuliaan: doa pokok Gereja Katolik.",
+    "blocks": [
+        N("Didoakan 9 hari berturut-turut. Ada yang mendoakannya dua kali sehari pada jam yang sama, "
+          "ada juga yang sekali sehari. Ikuti kebiasaan sel."),
+        H("Pembukaan"),
+        N("Tanda Salib"), T(TANDA_SALIB),
+        N("Sampaikan ujud permohonan kepada Allah dengan perantaraan Bunda Maria."),
+        H("Salam Maria pertama"),
+        N("Untuk menghormati kuasa yang diberikan Allah Bapa kepada Bunda Maria."),
+        T(SALAM_MARIA),
+        H("Salam Maria kedua"),
+        N("Untuk menghormati kebijaksanaan yang diberikan Allah Putra kepada Bunda Maria."),
+        T(SALAM_MARIA),
+        H("Salam Maria ketiga"),
+        N("Untuk menghormati kasih yang dicurahkan Allah Roh Kudus kepada Bunda Maria."),
+        T(SALAM_MARIA),
+        H("Penutup"),
+        N("Kemuliaan"), T(KEMULIAAN),
+        N("Tanda Salib"), T(TANDA_SALIB),
+        N("Kalau sel memakai teks novena yang lebih panjang dari buku doa, kirimkan dan akan ditambahkan di sini."),
+    ],
+}
+
+data = {"prayers": [syafaat, penyerahan] + [rosario(k) for k in PERISTIWA] + [novena_tiga, novena]}
 out = os.path.join(os.path.dirname(__file__), "..", "assets", "data", "doa.json")
 with open(out, "w", encoding="utf-8") as f:
     json.dump(data, f, ensure_ascii=False, indent=1)

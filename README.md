@@ -7,12 +7,13 @@ Aplikasi Flutter untuk Komunitas Tritunggal Mahakudus. Katalog lagu dan doa bisa
 - Katalog 548 lagu dari Buku Camping Jilid I + II, dengan pencarian judul/lirik dan filter kategori
 - Halaman lagu: chord tepat di atas suku kata, transpose naik/turun, ukuran tulisan, sembunyikan chord, pilihan versi kalau lagu ada di dua jilid
 - Favorit disimpan lokal di perangkat
-- Lagu Sel: pilih dan urutkan lagu untuk kegiatan sel, buka liriknya tanpa chord, atau download PDF dengan format yang sama dengan contoh "LAGU TL" (Letter, 2 kolom, Arial 9pt; dipakai font Arimo yang ukurannya identik dengan Arial)
+- Lagu Sel: hanya ada di dalam grup sel. WL atau Pelayan Sel memilih dan mengurutkan lagu, semua anggota bisa membuka lirik tanpa chord atau download PDF dengan format yang sama dengan contoh "LAGU TL" (Letter, 2 kolom, Arial 9pt; dipakai font Arimo yang ukurannya identik dengan Arial)
 
-- Grup Sel (contoh pertama: Sel Theresia Lisieux): gabung dengan kode undangan, role Worship Leader / Pemusik / Doa Syafaat bisa diganti siapa saja di tab Anggota. WL memilih lagu, semua anggota langsung melihat daftar lirik dan PDF-nya. Pemusik punya halaman "Chord Pemusik" berisi semua lagu dengan chord, transpose per lagu
-- Doa Sel: Doa Syafaat, Doa Penyerahan, Rosario (Gembira, Sedih, Mulia, Terang), Novena 24 Kemuliaan St. Theresia. Teks dibuat oleh `tools/make_doa.py` ke `assets/data/doa.json`, sumber tiap doa dicatat di aplikasi
+- Grup Sel (contoh pertama: Sel Theresia Lisieux): tab Sel menampilkan halaman gabung grup dengan kode undangan. Role tugas: Worship Leader, Pemusik, Pengajar, Doa Syafaat. Anggota hanya bisa memilih tugas untuk dirinya sendiri; Pelayan Sel (ketua) bisa mengatur tugas semua anggota dan mengeluarkan anggota. Jadi Pelayan Sel lewat "Masukkan kode role" dengan kode Pelayan Sel per grup; Admin memakai kode admin, bisa melihat/mengganti kode Pelayan Sel dan menjadikan anggota Pelayan Sel. Kode disimpan di tabel rahasia server dan tidak pernah dikirim ke anggota biasa. Pemusik punya halaman "Chord Pemusik" berisi semua lagu dengan chord, transpose per lagu
+- Evaluasi: semua anggota bisa melihat, hanya Pelayan Sel/Admin yang bisa menulis, mengedit, dan menghapus. Setiap anggota yang gabung otomatis masuk daftar evaluasi dengan bagian WL, Pemusik, Pengajar, dan Doa Syafaat. Tiap catatan punya tanggal tugas dan tampil sebagai kartu terpisah. Nama di evaluasi bisa dihapus (misalnya kalau ada yang gabung ulang dari HP baru)
+- Doa Sel: Doa Syafaat, Doa Penyerahan, Rosario (Gembira, Sedih, Mulia, Terang), Novena 3x Salam Maria, Novena 24 Kemuliaan St. Theresia. Teks dibuat oleh `tools/make_doa.py` ke `assets/data/doa.json`, sumber tiap doa dicatat di aplikasi
 
-Server grup: project Supabase `ktm-connect` (Singapura). Skema database, aturan akses, dan data awal ada di `supabase/schema.sql`. Alamat server dan kunci publik ada di `lib/config/server_config.dart`.
+Server grup: project Supabase `ktm-connect` (Singapura). Skema database, aturan akses, dan data awal ada di `supabase/schema.sql`, lalu `supabase/migration_02_pelayan_evaluasi.sql` (Pelayan Sel, Admin, Pengajar, Evaluasi). Kode role dibuat acak di server dan tidak disimpan di repo. Alamat server dan kunci publik ada di `lib/config/server_config.dart`.
 
 Versi web online: https://mnevann.github.io/ktm-connect/
 

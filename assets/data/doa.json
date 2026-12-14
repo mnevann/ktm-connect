@@ -803,6 +803,95 @@
    ]
   },
   {
+   "id": "novena_tiga_salam_maria",
+   "group": "Novena",
+   "title": "Novena 3x Salam Maria",
+   "subtitle": "Menghormati kuasa, kebijaksanaan, dan kasih Bunda Maria",
+   "source": "Devosi Tiga Salam Maria (tradisi St. Mechtildis), mengikuti Aleteia dan The Catholic Company. Cara novena 9 hari mengikuti Medcom.id. Teks Salam Maria dan Kemuliaan: doa pokok Gereja Katolik.",
+   "blocks": [
+    {
+     "t": "note",
+     "v": "Didoakan 9 hari berturut-turut. Ada yang mendoakannya dua kali sehari pada jam yang sama, ada juga yang sekali sehari. Ikuti kebiasaan sel."
+    },
+    {
+     "t": "head",
+     "v": "Pembukaan"
+    },
+    {
+     "t": "note",
+     "v": "Tanda Salib"
+    },
+    {
+     "t": "text",
+     "v": "Dalam nama Bapa dan Putra dan Roh Kudus. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Sampaikan ujud permohonan kepada Allah dengan perantaraan Bunda Maria."
+    },
+    {
+     "t": "head",
+     "v": "Salam Maria pertama"
+    },
+    {
+     "t": "note",
+     "v": "Untuk menghormati kuasa yang diberikan Allah Bapa kepada Bunda Maria."
+    },
+    {
+     "t": "text",
+     "v": "Salam Maria, penuh rahmat, Tuhan sertamu. Terpujilah engkau di antara wanita, dan terpujilah buah tubuhmu, Yesus. Santa Maria, bunda Allah, doakanlah kami yang berdosa ini sekarang dan waktu kami mati. Amin."
+    },
+    {
+     "t": "head",
+     "v": "Salam Maria kedua"
+    },
+    {
+     "t": "note",
+     "v": "Untuk menghormati kebijaksanaan yang diberikan Allah Putra kepada Bunda Maria."
+    },
+    {
+     "t": "text",
+     "v": "Salam Maria, penuh rahmat, Tuhan sertamu. Terpujilah engkau di antara wanita, dan terpujilah buah tubuhmu, Yesus. Santa Maria, bunda Allah, doakanlah kami yang berdosa ini sekarang dan waktu kami mati. Amin."
+    },
+    {
+     "t": "head",
+     "v": "Salam Maria ketiga"
+    },
+    {
+     "t": "note",
+     "v": "Untuk menghormati kasih yang dicurahkan Allah Roh Kudus kepada Bunda Maria."
+    },
+    {
+     "t": "text",
+     "v": "Salam Maria, penuh rahmat, Tuhan sertamu. Terpujilah engkau di antara wanita, dan terpujilah buah tubuhmu, Yesus. Santa Maria, bunda Allah, doakanlah kami yang berdosa ini sekarang dan waktu kami mati. Amin."
+    },
+    {
+     "t": "head",
+     "v": "Penutup"
+    },
+    {
+     "t": "note",
+     "v": "Kemuliaan"
+    },
+    {
+     "t": "text",
+     "v": "Kemuliaan kepada Bapa dan Putra dan Roh Kudus, seperti pada permulaan, sekarang, selalu, dan sepanjang segala abad. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Tanda Salib"
+    },
+    {
+     "t": "text",
+     "v": "Dalam nama Bapa dan Putra dan Roh Kudus. Amin."
+    },
+    {
+     "t": "note",
+     "v": "Kalau sel memakai teks novena yang lebih panjang dari buku doa, kirimkan dan akan ditambahkan di sini."
+    }
+   ]
+  },
+  {
    "id": "novena_theresia",
    "group": "Novena",
    "title": "Novena 24 Kemuliaan",

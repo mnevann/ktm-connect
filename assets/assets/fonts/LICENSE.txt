@@ -1,0 +1,2 @@
+﻿Playfair Display dan Plus Jakarta Sans berlisensi SIL Open Font License 1.1 (https://openfontlicense.org). Diambil dari Google Fonts.
+Arimo (dipakai untuk PDF lagu sel, ukurannya sama persis dengan Arial) berlisensi Apache 2.0, dari Google Fonts.

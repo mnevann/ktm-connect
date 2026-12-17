@@ -6,9 +6,11 @@ import '../models/cell_list.dart';
 import '../models/song.dart';
 import '../services/app_state.dart';
 import '../services/cell_pdf_export.dart';
+import '../services/group_service.dart';
 import '../theme/app_colors.dart';
 import '../widgets/ktm_logo.dart';
 import 'cell_lyrics_screen.dart';
+import 'lyric_editor_screen.dart';
 import 'song_screen.dart';
 
 /// Tab "Sel": menyusun daftar lagu untuk kegiatan sel.
@@ -661,6 +663,13 @@ class _SongPicker extends StatefulWidget {
 class _SongPickerState extends State<_SongPicker> {
   String _query = '';
 
+  void _openEditor(BuildContext context, GroupService group, [Song? song]) =>
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => LyricEditorScreen(group: group, song: song),
+        ),
+      );
+
   @override
   Widget build(BuildContext context) {
     final state = widget.state;
@@ -673,7 +682,11 @@ class _SongPickerState extends State<_SongPicker> {
         child: ListenableBuilder(
           listenable: widget.controller,
           builder: (context, _) {
-            final results = SongRepository.search(state.songs, _query);
+            final results = SongRepository.search([
+              ...widget.controller.extraSongs,
+              ...state.songs,
+            ], _query);
+            final group = widget.controller.lyricGroup;
             return Column(
               children: [
                 Padding(
@@ -733,6 +746,21 @@ class _SongPickerState extends State<_SongPicker> {
                   ),
                 ),
                 const SizedBox(height: 8),
+                if (group != null && group.canEditSetlist)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        style: TextButton.styleFrom(
+                          foregroundColor: AppColors.brown,
+                        ),
+                        onPressed: () => _openEditor(context, group),
+                        icon: const Icon(Icons.add_rounded),
+                        label: const Text('Lagu baru di luar buku'),
+                      ),
+                    ),
+                  ),
                 Expanded(
                   child: ListView.builder(
                     padding: const EdgeInsets.fromLTRB(8, 0, 8, 16),
@@ -742,6 +770,15 @@ class _SongPickerState extends State<_SongPicker> {
                       final picked = widget.controller.contains(song.id);
                       return CheckboxListTile(
                         value: picked,
+                        secondary: song.extra && group != null
+                            ? IconButton(
+                                tooltip: 'Edit lagu tambahan',
+                                color: AppColors.brownSoft,
+                                icon: const Icon(Icons.edit_outlined),
+                                onPressed: () =>
+                                    _openEditor(context, group, song),
+                              )
+                            : null,
                         activeColor: AppColors.brown,
                         controlAffinity: ListTileControlAffinity.trailing,
                         shape: RoundedRectangleBorder(

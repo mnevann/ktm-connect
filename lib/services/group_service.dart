@@ -9,6 +9,7 @@ import '../models/cell_controller.dart';
 import '../models/cell_list.dart';
 import '../models/group.dart';
 import '../models/song.dart';
+import '../models/styled_text.dart';
 import 'app_state.dart';
 
 /// Grup sel yang tersambung lewat server: anggota, role, dan daftar lagu
@@ -34,6 +35,10 @@ class GroupService extends ChangeNotifier {
   List<EvalPerson> evalPeople = const [];
   List<EvalEntry> evalEntries = const [];
   String savedName = '';
+
+  /// Lirik yang diedit dan lagu tambahan milik Sel ini.
+  List<GroupLyric> _lyrics = const [];
+  List<Song> extraSongs = const [];
 
   RealtimeChannel? _channel;
 
@@ -157,6 +162,7 @@ class GroupService extends ChangeNotifier {
     await _loadMembers(gid);
     await _loadSetlist(gid);
     await _loadEval(gid);
+    await _loadLyrics(gid);
     error = null;
     notifyListeners();
   }
@@ -194,6 +200,37 @@ class GroupService extends ChangeNotifier {
     evalPeople = people.map(EvalPerson.fromJson).toList();
     evalEntries = entries.map(EvalEntry.fromJson).toList();
   }
+
+  Future<void> _loadLyrics(String gid) async {
+    final rows = await _db.from('group_lyrics').select().eq('group_id', gid);
+    _setLyrics(rows.map(GroupLyric.fromJson).toList());
+  }
+
+  void _setLyrics(List<GroupLyric> next) {
+    _lyrics = next;
+    extraSongs = [
+      for (final l in next)
+        if (l.extra) _extraSong(l),
+    ]..sort((a, b) => a.searchTitle.compareTo(b.searchTitle));
+  }
+
+  Song _extraSong(GroupLyric l) => Song(
+    id: l.songId,
+    title: l.doc.title.text.trim(),
+    altTitles: const [],
+    sources: const [],
+    versions: [
+      SongVersion(
+        sources: const [],
+        key: l.songKey,
+        style: null,
+        text: l.doc.lyricLines.map((e) => e.text).join('\n'),
+        chordPro: l.doc.body.text.trim(),
+      ),
+    ],
+    notes: const [],
+    extra: true,
+  );
 
   CellList _setlistFrom(Map<String, dynamic>? row) {
     if (row == null) return CellList.empty();
@@ -244,6 +281,18 @@ class GroupService extends ChangeNotifier {
           table: 'eval_entries',
           filter: filter,
           callback: (_) => _refreshEval(gid),
+        )
+        .onPostgresChanges(
+          event: PostgresChangeEvent.all,
+          schema: 'public',
+          table: 'group_lyrics',
+          filter: filter,
+          callback: (_) async {
+            try {
+              await _loadLyrics(gid);
+              notifyListeners();
+            } catch (_) {}
+          },
         )
         .onPostgresChanges(
           event: PostgresChangeEvent.all,
@@ -434,6 +483,77 @@ class GroupService extends ChangeNotifier {
     });
   }
 
+  // --- Lirik Sel ---------------------------------------------------------
+
+  Song? songById(String id) {
+    for (final s in extraSongs) {
+      if (s.id == id) return s;
+    }
+    return app.songById(id);
+  }
+
+  GroupLyric? lyricFor(String songId, int versionIndex) {
+    for (final l in _lyrics) {
+      if (l.songId == songId && l.versionIndex == versionIndex) return l;
+    }
+    return null;
+  }
+
+  bool _same(GroupLyric a, GroupLyric b) =>
+      a.songId == b.songId && a.versionIndex == b.versionIndex;
+
+  Future<void> saveLyric(GroupLyric l) async {
+    final gid = group?.id;
+    if (gid == null) throw StateError('belum gabung grup');
+    await _db.from('group_lyrics').upsert({
+      'group_id': gid,
+      'song_id': l.songId,
+      'version_index': l.versionIndex,
+      'extra': l.extra,
+      'song_key': l.songKey,
+      'doc': l.doc.toJson(),
+      'updated_by': savedName,
+      'updated_at': DateTime.now().toUtc().toIso8601String(),
+    });
+    _setLyrics([
+      for (final e in _lyrics)
+        if (!_same(e, l)) e,
+      l,
+    ]);
+    notifyListeners();
+  }
+
+  /// Hapus lagu tambahan (juga dari daftar), atau kembalikan lirik asli buku.
+  Future<void> deleteLyric(GroupLyric l) async {
+    final gid = group?.id;
+    if (gid == null) throw StateError('belum gabung grup');
+    await _db
+        .from('group_lyrics')
+        .delete()
+        .eq('group_id', gid)
+        .eq('song_id', l.songId)
+        .eq('version_index', l.versionIndex);
+    _setLyrics([
+      for (final e in _lyrics)
+        if (!_same(e, l)) e,
+    ]);
+    notifyListeners();
+    if (l.extra && setlist.items.any((i) => i.songId == l.songId)) {
+      await saveSetlist(
+        setlist.copyWith(
+          items: setlist.items.where((i) => i.songId != l.songId).toList(),
+        ),
+      );
+    }
+  }
+
+  Future<void> addToSetlist(String songId) async {
+    if (setlist.items.any((i) => i.songId == songId)) return;
+    await saveSetlist(
+      setlist.copyWith(items: [...setlist.items, CellItem(songId, 0)]),
+    );
+  }
+
   // --- Keluar ------------------------------------------------------------
 
   Future<void> leave() async {
@@ -459,6 +579,7 @@ class GroupService extends ChangeNotifier {
     setlist = CellList.empty();
     evalPeople = const [];
     evalEntries = const [];
+    _setLyrics(const []);
     await _prefs.remove(_groupKey);
     notifyListeners();
   }
@@ -475,8 +596,6 @@ class GroupCellController implements CellListController {
   GroupCellController(this.group);
   final GroupService group;
 
-  AppState get _app => group.app;
-
   @override
   void addListener(VoidCallback l) => group.addListener(l);
   @override
@@ -488,7 +607,7 @@ class GroupCellController implements CellListController {
   @override
   List<(Song, SongVersion)> get songs => [
     for (final item in group.setlist.items)
-      if (_app.songById(item.songId) case final song?)
+      if (group.songById(item.songId) case final song?)
         (
           song,
           song.versions[item.versionIndex.clamp(0, song.versions.length - 1)],
@@ -500,6 +619,16 @@ class GroupCellController implements CellListController {
 
   @override
   bool get canEdit => group.canEditSetlist;
+
+  @override
+  GroupService get lyricGroup => group;
+
+  @override
+  List<Song> get extraSongs => group.extraSongs;
+
+  @override
+  LyricDoc? editedLyric(Song song, SongVersion version) =>
+      group.lyricFor(song.id, song.versions.indexOf(version))?.doc;
 
   @override
   bool contains(String songId) =>

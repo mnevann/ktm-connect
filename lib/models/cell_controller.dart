@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 
 import '../services/app_state.dart';
+import '../services/group_service.dart';
 import 'song.dart';
+import 'styled_text.dart';
 
 /// Daftar lagu sel yang bisa ditampilkan dan diubah oleh layar Sel.
 /// Ada dua sumber: daftar pribadi di HP ini, dan daftar bersama grup sel.
@@ -12,6 +14,16 @@ abstract class CellListController implements Listenable {
 
   /// Hanya WL yang boleh mengubah daftar grup.
   bool get canEdit;
+
+  /// Grup tempat lirik bisa diedit dan lagu tambahan disimpan. Kosong untuk
+  /// daftar pribadi.
+  GroupService? get lyricGroup;
+
+  /// Lagu tambahan di luar Buku Camping.
+  List<Song> get extraSongs;
+
+  /// Lirik yang ditulis/diedit untuk lagu ini, atau null kalau masih asli.
+  LyricDoc? editedLyric(Song song, SongVersion version);
 
   bool contains(String songId);
   Future<void> toggle(String songId, {int versionIndex = 0});
@@ -39,6 +51,12 @@ class LocalCellController implements CellListController {
   int get itemCount => state.cell.items.length;
   @override
   bool get canEdit => true;
+  @override
+  GroupService? get lyricGroup => null;
+  @override
+  List<Song> get extraSongs => const [];
+  @override
+  LyricDoc? editedLyric(Song song, SongVersion version) => null;
   @override
   bool contains(String songId) => state.inCell(songId);
   @override

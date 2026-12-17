@@ -3,12 +3,21 @@ import 'dart:typed_data';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
+import '../models/styled_text.dart';
+
 /// Satu lagu di PDF sel: judul dan baris-baris lirik (tanpa chord).
 /// Baris kosong ('') berarti jeda bait.
 class CellPdfSong {
-  final String title;
-  final List<String> lines;
-  const CellPdfSong(this.title, this.lines);
+  final StyledText title;
+  final List<StyledText> lines;
+
+  /// Lirik asli: judul tebal bergaris bawah, lirik biasa.
+  CellPdfSong(String title, List<String> lines)
+    : title = StyledText.plain(title, LyricDoc.titleStyle),
+      lines = [for (final l in lines) StyledText.plain(l)];
+
+  /// Lirik yang diedit di Sel, dengan gaya pilihan sendiri.
+  const CellPdfSong.styled(this.title, this.lines);
 }
 
 /// Font untuk PDF. Arimo dipakai karena ukurannya sama persis dengan Arial
@@ -47,12 +56,12 @@ class CellPdfLayout {
   static const textInset = 0.3;
 }
 
-enum _Kind { blank, title, text }
-
 class _Line {
-  final _Kind kind;
-  final String text;
-  const _Line(this.kind, [this.text = '']);
+  /// Kosong = jeda bait.
+  final StyledText? text;
+  const _Line(this.text);
+  const _Line.blank() : text = null;
+  bool get isBlank => text == null;
 }
 
 class _Placed {
@@ -74,24 +83,42 @@ class _Measure {
     }
     return w * size;
   }
+}
 
-  /// Memecah baris yang terlalu panjang per kata, seperti Word.
-  List<String> wrap(String text, double size, double maxWidth) {
-    if (width(text, size) <= maxWidth) return [text];
-    final out = <String>[];
-    var cur = '';
-    for (final word in text.split(' ')) {
-      final next = cur.isEmpty ? word : '$cur $word';
-      if (cur.isNotEmpty && width(next, size) > maxWidth) {
-        out.add(cur);
-        cur = word;
-      } else {
-        cur = next;
-      }
+/// Memecah baris yang terlalu panjang per kata, seperti Word.
+List<StyledText> _wrap(
+  StyledText line,
+  double size,
+  double maxWidth,
+  _Measure regular,
+  _Measure bold,
+) {
+  double width(int start, int end) {
+    var w = 0.0;
+    for (final r in line.range(start, end).runs) {
+      w += (r.bold ? bold : regular).width(r.text, size);
     }
-    if (cur.isNotEmpty) out.add(cur);
-    return out;
+    return w;
   }
+
+  final text = line.text;
+  if (width(0, text.length) <= maxWidth) return [line];
+  final out = <StyledText>[];
+  var start = 0; // awal baris sekarang
+  var end = 0; // akhir kata terakhir yang muat
+  var wordStart = 0;
+  while (wordStart <= text.length) {
+    final space = text.indexOf(' ', wordStart);
+    final wordEnd = space < 0 ? text.length : space;
+    if (end > start && width(start, wordEnd) > maxWidth) {
+      out.add(line.range(start, end));
+      start = wordStart;
+    }
+    end = wordEnd;
+    wordStart = wordEnd + 1;
+  }
+  if (end > start) out.add(line.range(start, end));
+  return out;
 }
 
 /// Membuat PDF daftar lagu sel dengan format yang sama dengan contoh.
@@ -108,28 +135,27 @@ Future<Uint8List> buildCellPdf({
   // 1. Ubah tiap lagu jadi baris-baris siap cetak.
   final blocks = <List<_Line>>[];
   for (final song in songs) {
-    final lines = <_Line>[const _Line(_Kind.blank)];
-    for (final t in measureBold.wrap(
-      song.title,
+    List<StyledText> wrap(StyledText t) => _wrap(
+      t,
       CellPdfLayout.textSize,
       CellPdfLayout.columnWidth,
-    )) {
-      lines.add(_Line(_Kind.title, t));
+      measureRegular,
+      measureBold,
+    );
+    final lines = <_Line>[const _Line.blank()];
+    for (final t in wrap(song.title)) {
+      lines.add(_Line(t));
     }
     for (final raw in song.lines) {
-      if (raw.trim().isEmpty) {
-        if (lines.last.kind != _Kind.blank) lines.add(const _Line(_Kind.blank));
+      if (raw.isBlank) {
+        if (!lines.last.isBlank) lines.add(const _Line.blank());
         continue;
       }
-      for (final t in measureRegular.wrap(
-        raw,
-        CellPdfLayout.textSize,
-        CellPdfLayout.columnWidth,
-      )) {
-        lines.add(_Line(_Kind.text, t));
+      for (final t in wrap(raw)) {
+        lines.add(_Line(t));
       }
     }
-    while (lines.length > 1 && lines.last.kind == _Kind.blank) {
+    while (lines.length > 1 && lines.last.isBlank) {
       lines.removeLast();
     }
     blocks.add(lines);
@@ -161,7 +187,7 @@ Future<Uint8List> buildCellPdf({
 
   double heightOf(List<_Line> lines) {
     // Baris kosong di awal kolom hanya dipakai di halaman pertama.
-    final skip = page > 0 && atColumnTop() && lines.first.kind == _Kind.blank;
+    final skip = page > 0 && atColumnTop() && lines.first.isBlank;
     return (lines.length - (skip ? 1 : 0)) * CellPdfLayout.linePitch;
   }
 
@@ -172,10 +198,10 @@ Future<Uint8List> buildCellPdf({
       nextColumn();
     }
     for (final line in block) {
-      if (line.kind == _Kind.blank && page > 0 && atColumnTop()) continue;
+      if (line.isBlank && page > 0 && atColumnTop()) continue;
       if (!fits(CellPdfLayout.linePitch)) {
         nextColumn();
-        if (line.kind == _Kind.blank && page > 0) continue;
+        if (line.isBlank && page > 0) continue;
       }
       pages[page].add(
         _Placed(CellPdfLayout.columnX[col], y + CellPdfLayout.textInset, line),
@@ -185,16 +211,13 @@ Future<Uint8List> buildCellPdf({
   }
 
   // 3. Gambar ke PDF.
-  final textStyle = pw.TextStyle(
-    font: regularFont,
+  pw.TextStyle styleOf(StyledRun r) => pw.TextStyle(
+    font: r.bold ? boldFont : regularFont,
     fontSize: CellPdfLayout.textSize,
-    color: PdfColors.black,
-  );
-  final titleStyle = pw.TextStyle(
-    font: boldFont,
-    fontSize: CellPdfLayout.textSize,
-    color: PdfColors.black,
-    decoration: pw.TextDecoration.underline,
+    color: r.color.argb == null
+        ? PdfColors.black
+        : PdfColor.fromInt(r.color.argb!),
+    decoration: r.underline ? pw.TextDecoration.underline : null,
   );
   final headerStyle = pw.TextStyle(
     font: boldFont,
@@ -219,16 +242,18 @@ Future<Uint8List> buildCellPdf({
                 child: pw.Text(title, style: headerStyle),
               ),
             for (final placed in pages[p])
-              if (placed.line.kind != _Kind.blank)
+              if (placed.line.text case final line?)
                 pw.Positioned(
                   left: placed.x,
                   top: placed.top,
-                  child: pw.Text(
-                    placed.line.text,
-                    style: placed.line.kind == _Kind.title
-                        ? titleStyle
-                        : textStyle,
+                  child: pw.RichText(
                     softWrap: false,
+                    text: pw.TextSpan(
+                      children: [
+                        for (final r in line.runs)
+                          pw.TextSpan(text: r.text, style: styleOf(r)),
+                      ],
+                    ),
                   ),
                 ),
           ],

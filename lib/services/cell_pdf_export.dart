@@ -20,7 +20,10 @@ Future<Uint8List> cellPdfBytes(CellListController state) async {
     title: state.title,
     songs: [
       for (final (song, version) in state.songs)
-        CellPdfSong(song.displayTitle, lyricLines(version.chordPro)),
+        if (state.editedLyric(song, version) case final doc?)
+          CellPdfSong.styled(doc.title, doc.lyricLines)
+        else
+          CellPdfSong(song.displayTitle, lyricLines(version.chordPro)),
     ],
     fonts: fonts,
   );

@@ -77,16 +77,18 @@ class _SongScreenState extends State<SongScreen> {
                     ),
                     onPressed: () => setState(() => _showChords = !_showChords),
                   ),
-                  IconButton(
-                    tooltip: fav ? 'Hapus dari favorit' : 'Tambah ke favorit',
-                    icon: Icon(
-                      fav
-                          ? Icons.favorite_rounded
-                          : Icons.favorite_outline_rounded,
-                      color: fav ? AppColors.gold : AppColors.white,
+                  // Lagu tambahan tidak ada di katalog, jadi tidak difavoritkan.
+                  if (!song.extra)
+                    IconButton(
+                      tooltip: fav ? 'Hapus dari favorit' : 'Tambah ke favorit',
+                      icon: Icon(
+                        fav
+                            ? Icons.favorite_rounded
+                            : Icons.favorite_outline_rounded,
+                        color: fav ? AppColors.gold : AppColors.white,
+                      ),
+                      onPressed: () => widget.state.toggleFavorite(song.id),
                     ),
-                    onPressed: () => widget.state.toggleFavorite(song.id),
-                  ),
                   if (cellList != null)
                     IconButton(
                       tooltip: inCell

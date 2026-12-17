@@ -70,6 +70,9 @@ class Song {
   final List<SongVersion> versions;
   final List<String> notes;
 
+  /// Lagu tambahan milik satu Sel, bukan dari Buku Camping.
+  final bool extra;
+
   /// Judul dengan huruf kapital di awal kata ("Ada Satu Sobatku").
   final String displayTitle;
   final String category;
@@ -85,8 +88,11 @@ class Song {
     required this.sources,
     required this.versions,
     required this.notes,
-  }) : displayTitle = titleCase(title),
-       category = categoryFor(sources.isNotEmpty ? sources.first.section : ''),
+    this.extra = false,
+  }) : displayTitle = extra ? title : titleCase(title),
+       category = extra
+           ? 'Tambahan'
+           : categoryFor(sources.isNotEmpty ? sources.first.section : ''),
        searchTitle = normalizeForSearch([title, ...altTitles].join(' ')),
        searchLyrics = normalizeForSearch(
          versions.map((v) => lyricsOnly(v.text)).join(' '),
@@ -105,7 +111,8 @@ class Song {
     notes: (j['notes'] as List? ?? []).cast<String>(),
   );
 
-  String get sourceLabel => sources.map((s) => s.shortLabel).join('  ·  ');
+  String get sourceLabel =>
+      extra ? 'Khusus Sel ini' : sources.map((s) => s.shortLabel).join('  ·  ');
   String get firstKey => versions.isNotEmpty ? versions.first.key : '';
 }
 

@@ -85,7 +85,12 @@ class _JoinLanding extends StatelessWidget {
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 480),
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+                padding: EdgeInsets.fromLTRB(
+                  20,
+                  20,
+                  20,
+                  32 + MediaQuery.paddingOf(context).bottom,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -535,7 +540,12 @@ class _MembersView extends StatelessWidget {
       color: AppColors.brown,
       onRefresh: () => group.reload(),
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+        padding: EdgeInsets.fromLTRB(
+          16,
+          12,
+          16,
+          32 + MediaQuery.paddingOf(context).bottom,
+        ),
         children: [
           _CodeCard(
             label: 'KODE UNDANGAN',

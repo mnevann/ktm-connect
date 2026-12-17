@@ -5,6 +5,7 @@ import '../data/song_repository.dart';
 import '../models/song.dart';
 import '../services/app_state.dart';
 import '../theme/app_colors.dart';
+import '../widgets/floating_nav_bar.dart';
 import '../widgets/ktm_logo.dart';
 import 'group_screen.dart';
 import 'song_screen.dart';
@@ -57,6 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
           final results = SongRepository.search(filtered, _query);
 
           return Scaffold(
+            extendBody: true,
             body: _tab == 2
                 ? SelTab(state: widget.state, group: widget.state.group)
                 : Column(
@@ -82,47 +84,44 @@ class _HomeScreenState extends State<HomeScreen> {
                                 favorites: favorites,
                                 searching: _query.isNotEmpty,
                               )
-                            : ListView.builder(
-                                padding: const EdgeInsets.fromLTRB(
-                                  16,
-                                  8,
-                                  16,
-                                  24,
-                                ),
-                                itemCount: results.length,
-                                itemBuilder: (context, i) => _SongTile(
-                                  song: results[i],
-                                  state: widget.state,
+                            : Builder(
+                                builder: (context) => ListView.builder(
+                                  padding: EdgeInsets.fromLTRB(
+                                    16,
+                                    8,
+                                    16,
+                                    24 + MediaQuery.paddingOf(context).bottom,
+                                  ),
+                                  itemCount: results.length,
+                                  itemBuilder: (context, i) => _SongTile(
+                                    song: results[i],
+                                    state: widget.state,
+                                  ),
                                 ),
                               ),
                       ),
                     ],
                   ),
-            bottomNavigationBar: DecoratedBox(
-              decoration: const BoxDecoration(
-                border: Border(top: BorderSide(color: AppColors.line)),
-              ),
-              child: NavigationBar(
-                selectedIndex: _tab,
-                onDestinationSelected: (i) => setState(() => _tab = i),
-                destinations: const [
-                  NavigationDestination(
-                    icon: Icon(Icons.menu_book_outlined),
-                    selectedIcon: Icon(Icons.menu_book_rounded),
-                    label: 'Lagu',
-                  ),
-                  NavigationDestination(
-                    icon: Icon(Icons.favorite_outline_rounded),
-                    selectedIcon: Icon(Icons.favorite_rounded),
-                    label: 'Favorit',
-                  ),
-                  NavigationDestination(
-                    icon: Icon(Icons.groups_outlined),
-                    selectedIcon: Icon(Icons.groups_rounded),
-                    label: 'Sel',
-                  ),
-                ],
-              ),
+            bottomNavigationBar: FloatingNavBar(
+              selectedIndex: _tab,
+              onSelected: (i) => setState(() => _tab = i),
+              destinations: const [
+                NavigationDestination(
+                  icon: Icon(Icons.menu_book_outlined),
+                  selectedIcon: Icon(Icons.menu_book_rounded),
+                  label: 'Lagu',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.favorite_outline_rounded),
+                  selectedIcon: Icon(Icons.favorite_rounded),
+                  label: 'Favorit',
+                ),
+                NavigationDestination(
+                  icon: Icon(Icons.groups_outlined),
+                  selectedIcon: Icon(Icons.groups_rounded),
+                  label: 'Sel',
+                ),
+              ],
             ),
           );
         },

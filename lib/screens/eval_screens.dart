@@ -20,7 +20,12 @@ class EvalView extends StatelessWidget {
       color: AppColors.brown,
       onRefresh: () => group.reload(),
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
+        padding: EdgeInsets.fromLTRB(
+          16,
+          14,
+          16,
+          32 + MediaQuery.paddingOf(context).bottom,
+        ),
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),

@@ -262,7 +262,12 @@ class _CellTabState extends State<CellTab> {
         Expanded(
           child: hasSongs && !canEdit
               ? ListView.builder(
-                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 24),
+                  padding: EdgeInsets.fromLTRB(
+                    16,
+                    10,
+                    16,
+                    24 + MediaQuery.paddingOf(context).bottom,
+                  ),
                   itemCount: songs.length,
                   itemBuilder: (context, i) {
                     final (song, version) = songs[i];
@@ -306,7 +311,12 @@ class _CellTabState extends State<CellTab> {
         ),
         if (canEdit)
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            padding: EdgeInsets.fromLTRB(
+              16,
+              0,
+              16,
+              12 + MediaQuery.paddingOf(context).bottom,
+            ),
             child: SizedBox(
               width: double.infinity,
               child: FilledButton.icon(
